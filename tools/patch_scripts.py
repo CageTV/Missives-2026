@@ -1,0 +1,287 @@
+"""Applies the Missives 2026 Papyrus fixes to scripts/src/*.psc (copies of the original 2.03 scripts).
+Every replacement must match exactly once (or the stated count) or the run stops: nothing is silently skipped.
+Fragment function names and the ;BEGIN/;END markers are left alone: Missives.esp binds the quest stage fragments by name."""
+import os, sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(HERE, "reference", "original-2.03-scripts")
+DST = os.path.join(HERE, "scripts", "src")
+
+
+def load(name):
+    return open(os.path.join(SRC, name + ".psc"), encoding="utf-8", newline="").read().replace("\r\n", "\n")
+
+
+def save(name, text):
+    open(os.path.join(DST, name + ".psc"), "w", encoding="utf-8", newline="").write(text.replace("\n", "\r\n"))
+
+
+def rep(text, old, new, count=1, label=""):
+    n = text.count(old)
+    if n != count:
+        sys.exit("patch %s: expected %d match(es), found %d for:\n%s" % (label, count, n, old))
+    return text.replace(old, new)
+
+
+# ---- the missive cleanup shared by every quest type -------------------------------------------------------------------------
+OLD_CLEAN = """if(Alias_MissiveBoard.GetRef().GetItemCount(Alias_Missive.GetRef()) > 0)
+Alias_MissiveBoard.GetRef().RemoveItem(Alias_Missive.GetRef())
+;Debug.Trace("Missive Removed from Board")
+elseif(Game.GetPlayer().GetItemCount(Alias_Missive.GetRef()) > 0)
+Game.GetPlayer().RemoveItem(Alias_Missive.GetRef())
+;Debug.Trace("Missive Removed from Player")
+endIf
+"""
+NEW_CLEAN = """ObjectReference MissiveItem = Alias_Missive.GetRef()
+ObjectReference MissiveBoardRef = Alias_MissiveBoard.GetRef()
+if(MissiveItem)
+if(MissiveBoardRef && MissiveBoardRef.GetItemCount(MissiveItem) > 0)
+MissiveBoardRef.RemoveItem(MissiveItem)
+elseif(Game.GetPlayer().GetItemCount(MissiveItem) > 0)
+Game.GetPlayer().RemoveItem(MissiveItem)
+endIf
+else
+Debug.Trace("Missives: cleanup of " + self + " found no missive item (alias empty); stopping the quest anyway")
+endIf
+"""
+
+
+def tracker_cleanup(alias):
+    """Fugitive / Thief / Vampire: the original waited with no limit for the target to unload before it called Stop(), and failed outright when the alias
+    was empty, so the quest never stopped (the 'Track down' entries stuck in the journal). Now the quest stops first; the target is disabled afterwards
+    once the player is away from it (at most 60 s), and only if it still exists."""
+    old = """while(Alias_%s.GetRef().Is3DLoaded())
+Utility.Wait(1.0)
+endWhile
+Alias_%s.GetRef().Disable()
+
+Stop()
+""" % (alias, alias)
+    new = """ObjectReference TargetRef = Alias_%s.GetRef()
+Stop()
+if(TargetRef)
+int Waited = 0
+bool Away = !TargetRef.Is3DLoaded()
+while(!Away && Waited < 60)
+Utility.Wait(1.0)
+Waited += 1
+Away = !TargetRef.Is3DLoaded()
+endWhile
+if(Away)
+TargetRef.Disable()
+else
+Debug.Trace("Missives: " + TargetRef + " is still loaded after 60 s; left enabled")
+endIf
+endIf
+""" % alias
+    return old, new
+
+
+# ---- Activator: board refresh -----------------------------------------------------------------------------------------------
+t = load("_M_ActivatorScript")
+t = rep(t, """		MissiveBoard.BlockActivation(true)
+""", """		if(MissiveBoard)
+			MissiveBoard.BlockActivation(true)
+		else
+			Debug.Trace("Missives: the update trigger has no MissiveBoard property; the board cannot be blocked while it refreshes")
+		endIf
+""", label="activator block")
+t = rep(t, """		MissiveBoard.BlockActivation(false)
+""", """		if(MissiveBoard)
+			MissiveBoard.BlockActivation(false)
+		endIf
+""", label="activator unblock")
+t = rep(t, """			Quest MissiveQuest = QuestList.GetAt(QuestIndex) as Quest
+
+			;If the quest isn't running, start it up
+			;If the quest is running, but hasn't been picked up by the player, reset it
+			if(!MissiveQuest.IsRunning())""", """			Quest MissiveQuest = QuestList.GetAt(QuestIndex) as Quest
+
+			;A quest that is gone (a patch or add-on was removed) leaves an empty entry in the list: skip it instead of erroring
+			if(!MissiveQuest)
+				Debug.Trace("Missives: entry " + QuestIndex + " of " + QuestList + " is not a quest (missing patch?); skipped")
+			;If the quest isn't running, start it up
+			;If the quest is running, but hasn't been picked up by the player, reset it
+			elseif(!MissiveQuest.IsRunning())""", label="activator quest guard")
+t = rep(t, """	while(QuestIndex < QuestList.GetSize())""", """	if(!QuestList)
+		Debug.Trace("Missives: a quest list property is empty; nothing to update")
+		return
+	endIf
+	while(QuestIndex < QuestList.GetSize())""", label="activator list guard")
+save("_M_ActivatorScript", t)
+
+# ---- Alias: gathering counter -----------------------------------------------------------------------------------------------
+t = load("_M_AliasPlayerGather")
+t = rep(t, """Event OnItemAdded(Form akBaseItem, int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
+	Form ItemBase = ItemRef.GetRef().GetBaseObject() as Form
+	if(GetOwningQuest().GetStage() == 20 && akBaseItem == ItemBase)""", """Event OnItemAdded(Form akBaseItem, int aiItemCount, ObjectReference akItemReference, ObjectReference akSourceContainer)
+	ObjectReference ItemObj = ItemRef.GetRef()
+	if(!ItemObj)
+		return
+	endIf
+	Form ItemBase = ItemObj.GetBaseObject() as Form
+	if(GetOwningQuest().GetStage() == 20 && akBaseItem == ItemBase)""", label="gather added")
+t = rep(t, """Event OnItemRemoved(Form akBaseItem, int aiItemCount, ObjectReference akItemReference, ObjectReference akDestContainer)
+	Form ItemBase = ItemRef.GetRef().GetBaseObject() as Form
+	if(GetOwningQuest().GetStage() == 20 && akBaseItem == ItemBase)""", """Event OnItemRemoved(Form akBaseItem, int aiItemCount, ObjectReference akItemReference, ObjectReference akDestContainer)
+	ObjectReference ItemObj = ItemRef.GetRef()
+	if(!ItemObj)
+		return
+	endIf
+	Form ItemBase = ItemObj.GetBaseObject() as Form
+	if(GetOwningQuest().GetStage() == 20 && akBaseItem == ItemBase)""", label="gather removed")
+save("_M_AliasPlayerGather", t)
+
+# ---- Gather (ingredients, soul gems, ore) and Gather Inn --------------------------------------------------------------------
+OLD_G5 = """ItemCount.SetValue(Game.GetPlayer().GetItemCount(Alias_Item.GetRef().GetBaseObject()))
+UpdateCurrentInstanceGlobal(ItemCount)
+ItemTotal.SetValue(Utility.RandomInt(ItemTotalMin.GetValue() as int, ItemTotalMax.GetValue() as int))
+UpdateCurrentInstanceGlobal(ItemTotal)
+SetObjectiveDisplayed(20)
+
+if(ItemCount.GetValue() > ItemTotal.GetValue())"""
+NEW_G5 = """ObjectReference ItemObj = Alias_Item.GetRef()
+if(ItemObj)
+ItemCount.SetValue(Game.GetPlayer().GetItemCount(ItemObj.GetBaseObject()))
+else
+ItemCount.SetValue(0)
+Debug.Trace("Missives: gathering quest " + self + " has no item alias; the count starts at 0")
+endIf
+UpdateCurrentInstanceGlobal(ItemCount)
+ItemTotal.SetValue(Utility.RandomInt(ItemTotalMin.GetValue() as int, ItemTotalMax.GetValue() as int))
+UpdateCurrentInstanceGlobal(ItemTotal)
+SetObjectiveDisplayed(20)
+
+; the original compared with > here but with >= when items arrive later, so a player already carrying exactly the amount was not told to hand them in
+if(ItemCount.GetValue() >= ItemTotal.GetValue())"""
+OLD_G2 = """Game.GetPlayer().RemoveItem(Alias_Item.GetRef().GetBaseObject(), ItemTotal.GetValue() as int)
+Game.GetPlayer().AddItem(Gold001, GoldReward.GetValue() as int)
+Game.GetPlayer().AddItem(Reward)
+"""
+NEW_G2 = """ObjectReference TurnedInItem = Alias_Item.GetRef()
+if(TurnedInItem)
+Game.GetPlayer().RemoveItem(TurnedInItem.GetBaseObject(), ItemTotal.GetValue() as int)
+endIf
+Game.GetPlayer().AddItem(Gold001, GoldReward.GetValue() as int)
+if(Reward)
+Game.GetPlayer().AddItem(Reward)
+endIf
+"""
+for name in ("_M_QuestGatherScript", "_M_QuestGatherInnScript"):
+    t = load(name)
+    t = rep(t, OLD_G5, NEW_G5, label=name + " F5")
+    t = rep(t, OLD_G2, NEW_G2, label=name + " F2")
+    t = rep(t, OLD_CLEAN, NEW_CLEAN, label=name + " clean")
+    save(name, t)
+
+# ---- Kill -------------------------------------------------------------------------------------------------------------------
+t = load("_M_QuestKillScript")
+t = rep(t, """if(Alias_Target.GetActorRef().IsDead())
+SetStage(40)
+endIf""", """Actor TargetActor = Alias_target.GetActorRef()
+if(TargetActor && TargetActor.IsDead())
+SetStage(40)
+endIf""", label="kill F0")
+t = rep(t, OLD_CLEAN, NEW_CLEAN, label="kill clean")
+save("_M_QuestKillScript", t)
+
+# ---- Retrieve ---------------------------------------------------------------------------------------------------------------
+t = load("_M_QuestRetrieveScript")
+t = rep(t, """if(Game.GetPlayer().GetItemCount(Alias_Item.GetRef()))
+SetObjectiveCompleted(20)""", """ObjectReference WantedItem = Alias_Item.GetRef()
+if(WantedItem && Game.GetPlayer().GetItemCount(WantedItem))
+SetObjectiveCompleted(20)""", label="retrieve F0")
+t = rep(t, OLD_CLEAN, NEW_CLEAN, label="retrieve clean")
+t = rep(t, """if(Alias_Chest.GetRef().GetItemCount(Alias_Item.GetRef()) > 0)
+Alias_Chest.GetRef().RemoveItem(Alias_Item.GetRef())
+endIf""", """ObjectReference ChestRef = Alias_Chest.GetRef()
+ObjectReference LeftoverItem = Alias_Item.GetRef()
+if(ChestRef && LeftoverItem && ChestRef.GetItemCount(LeftoverItem) > 0)
+ChestRef.RemoveItem(LeftoverItem)
+endIf""", label="retrieve chest")
+t = rep(t, """CompleteAllObjectives()
+Game.GetPlayer().RemoveItem(Alias_Item.GetRef())
+Game.GetPlayer().AddItem(Gold001""", """CompleteAllObjectives()
+ObjectReference HandedIn = Alias_Item.GetRef()
+if(HandedIn)
+Game.GetPlayer().RemoveItem(HandedIn)
+endIf
+Game.GetPlayer().AddItem(Gold001""", label="retrieve F3")
+save("_M_QuestRetrieveScript", t)
+
+# ---- Courier ----------------------------------------------------------------------------------------------------------------
+t = load("_M_QuestCourierScript")
+t = rep(t, OLD_CLEAN, NEW_CLEAN, label="courier clean")
+t = rep(t, """Alias_Item.TryToEnable()
+Game.GetPlayer().AddItem(Alias_Item.GetRef())
+Game.GetPlayer().AddItem(Gold001""", """Alias_Item.TryToEnable()
+ObjectReference CourierItem = Alias_Item.GetRef()
+if(CourierItem)
+Game.GetPlayer().AddItem(CourierItem)
+else
+Debug.Trace("Missives: courier quest " + self + " has no item to hand over (alias empty)")
+endIf
+Game.GetPlayer().AddItem(Gold001""", label="courier F6")
+t = rep(t, """Alias_Item.GetRef().SetActorOwner(Alias_QuestGiver.GetActorRef().GetActorBase())
+CrimeFaction.ModCrimeGold(GoldReward.GetValue() as int + Alias_Item.GetRef().GetGoldValue())""", """ObjectReference StolenItem = Alias_Item.GetRef()
+Actor Giver = Alias_QuestGiver.GetActorRef()
+if(StolenItem && Giver)
+StolenItem.SetActorOwner(Giver.GetActorBase())
+CrimeFaction.ModCrimeGold(GoldReward.GetValue() as int + StolenItem.GetGoldValue())
+else
+CrimeFaction.ModCrimeGold(GoldReward.GetValue() as int)
+endIf""", label="courier F15")
+t = rep(t, """CompleteAllObjectives()
+Game.GetPlayer().RemoveItem(Alias_Item.GetRef())
+Game.GetPlayer().AddItem(Gold001""", """CompleteAllObjectives()
+ObjectReference DeliveredItem = Alias_Item.GetRef()
+if(DeliveredItem)
+Game.GetPlayer().RemoveItem(DeliveredItem)
+endIf
+Game.GetPlayer().AddItem(Gold001""", label="courier F8")
+save("_M_QuestCourierScript", t)
+
+# ---- Track Fugitive / Thief / Vampire --------------------------------------------------------------------------------------
+for name, alias in (("_M_QuestTrackFugitiveScript", "Criminal"), ("_M_QuestTrackThiefScript", "Thief"), ("_M_QuestTrackVampire", "Vampire")):
+    t = load(name)
+    t = rep(t, OLD_CLEAN, NEW_CLEAN, label=name + " clean")
+    o, n = tracker_cleanup(alias)
+    t = rep(t, o, n, label=name + " tracker")
+    if name != "_M_QuestTrackThiefScript":
+        t = rep(t, """if(Alias_%s.GetActorRef().IsDead())
+SetStage(40)
+endIf""" % alias, """Actor TrackedActor = Alias_%s.GetActorRef()
+if(TrackedActor && TrackedActor.IsDead())
+SetStage(40)
+endIf""" % alias, label=name + " F0")
+    if name == "_M_QuestTrackThiefScript":
+        t = rep(t, """CompleteAllObjectives()
+Game.GetPlayer().RemoveItem(Alias_Item.GetRef())
+Game.GetPlayer().AddItem(Gold001""", """CompleteAllObjectives()
+ObjectReference StolenGoods = Alias_Item.GetRef()
+if(StolenGoods)
+Game.GetPlayer().RemoveItem(StolenGoods)
+endIf
+Game.GetPlayer().AddItem(Gold001""", label="thief F3")
+        t = rep(t, """Alias_Thief.GetRef().Enable()
+Alias_Item.GetRef().Enable()
+Alias_Thief.GetRef().AddItem(Alias_Item.GetRef())""", """ObjectReference ThiefRef = Alias_Thief.GetRef()
+ObjectReference LootRef = Alias_Item.GetRef()
+if(ThiefRef)
+ThiefRef.Enable()
+endIf
+if(LootRef)
+LootRef.Enable()
+endIf
+if(ThiefRef && LootRef)
+ThiefRef.AddItem(LootRef)
+else
+Debug.Trace("Missives: thief quest " + self + " could not hand the stolen item to the thief (an alias is empty)")
+endIf""", label="thief F2")
+    if name == "_M_QuestTrackVampire":
+        t = rep(t, """Game.GetPlayer().AddItem(ItemReward)""", """if(ItemReward)
+Game.GetPlayer().AddItem(ItemReward)
+endIf""", label="vampire reward")
+    save(name, t)
+
+print("patched scripts written to", DST)

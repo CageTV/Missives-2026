@@ -1,0 +1,15 @@
+Missives 2026 - notices
+=======================
+
+Missives 2026 (Missives2026.dll and the modified scripts) is released under the GNU General Public License, version 3 or (at your option)
+any later version. The full text is in LICENSE.txt.
+
+The DLL links CommonLibSSE-NG by alandtse (https://github.com/alandtse/CommonLibSSE-NG, GPL-3.0 with the modding exception).
+It uses the SKSE Menu Framework client header (SKSEMenuFramework.h, GPL-3.0) to register its pages.
+
+The Papyrus scripts in Scripts/ and Scripts/Source/ are modified copies of the scripts of Missives 2.03 by IronDusk33
+(https://www.nexusmods.com/skyrimspecialedition/mods/17576). Missives itself, its quests, records and assets are IronDusk33's work and are
+not included here. The changes are listed in README.txt and visible in the repository history (reference/original-2.03-scripts holds the originals).
+
+Source code: the repository this package was built from (see the mod page for the link) holds the DLL source, the table generator that reads the
+original MCM script, and the script patcher.

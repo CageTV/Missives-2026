@@ -1,0 +1,259 @@
+#include "PCH.h"
+#include "Settings.h"
+#include "Table.h"
+
+namespace Settings
+{
+	namespace
+	{
+		using clock = std::chrono::steady_clock;
+
+		RE::TESGlobal*               g_globals[kRowCount]{};
+		bool                         g_pluginLoaded = false;
+		std::string                  g_status = "not started";
+		std::atomic<bool>            g_dirty{ false };
+		clock::time_point            g_changedAt{};
+
+		constexpr const char* kIni = "Data/SKSE/Plugins/Missives.ini";
+		constexpr const char* kLoaderIni = "Data/MCM/Settings/Missives.ini";  // what the Missives - Settings Loader mod (MCM Helper) saved
+
+		std::string Trim(std::string s)
+		{
+			const auto b = s.find_first_not_of(" \t\r\n");
+			if (b == std::string::npos) {
+				return {};
+			}
+			const auto e = s.find_last_not_of(" \t\r\n");
+			return s.substr(b, e - b + 1);
+		}
+
+		// "section\x01key" -> value
+		using Map = std::unordered_map<std::string, std::string>;
+
+		bool ReadIni(const char* a_path, Map& a_out)
+		{
+			std::ifstream in(a_path);
+			if (!in) {
+				return false;
+			}
+			std::string section, line;
+			while (std::getline(in, line)) {
+				line = Trim(line);
+				if (line.empty() || line[0] == ';' || line[0] == '#') {
+					continue;
+				}
+				if (line[0] == '[') {
+					const auto e = line.find(']');
+					section = e == std::string::npos ? std::string() : line.substr(1, e - 1);
+					continue;
+				}
+				const auto eq = line.find('=');
+				if (eq == std::string::npos) {
+					continue;
+				}
+				a_out[section + '\x01' + Trim(line.substr(0, eq))] = Trim(line.substr(eq + 1));
+			}
+			return true;
+		}
+
+		float Clamp(const Row& a_r, float a_v)
+		{
+			if (a_r.step > 0.0f) {
+				a_v = std::round(a_v / a_r.step) * a_r.step;
+			}
+			return std::clamp(a_v, a_r.lo, a_r.hi);
+		}
+
+		RE::TESForm* FromFile(std::string_view a_file, RE::FormID a_localId)
+		{
+			auto* dh = RE::TESDataHandler::GetSingleton();
+			auto* file = dh ? dh->LookupModByName(a_file) : nullptr;
+			if (!file) {
+				return nullptr;
+			}
+			RE::FormID full = 0;
+			if (file->IsLight()) {
+				full = 0xFE000000u | (static_cast<RE::FormID>(file->GetSmallFileCompileIndex()) << 12) | (a_localId & 0xFFFu);
+			} else {
+				full = (static_cast<RE::FormID>(file->GetCompileIndex()) << 24) | (a_localId & 0x00FFFFFFu);
+			}
+			return RE::TESForm::LookupByID(full);
+		}
+
+		float Value(std::size_t i)
+		{
+			return g_globals[i] ? g_globals[i]->value : kRows[i].def;
+		}
+	}
+
+	std::string IniPath()
+	{
+		return kIni;
+	}
+
+	std::size_t Count()
+	{
+		return kRowCount;
+	}
+
+	bool Found(std::size_t a_row)
+	{
+		return a_row < kRowCount && g_globals[a_row] != nullptr;
+	}
+
+	bool PluginLoaded()
+	{
+		return g_pluginLoaded;
+	}
+
+	std::size_t FoundCount()
+	{
+		std::size_t n = 0;
+		for (auto* g : g_globals) {
+			n += g != nullptr;
+		}
+		return n;
+	}
+
+	std::string Status()
+	{
+		return g_status;
+	}
+
+	float Get(std::size_t a_row)
+	{
+		return a_row < kRowCount ? Value(a_row) : 0.0f;
+	}
+
+	void Set(std::size_t a_row, float a_value)
+	{
+		if (a_row >= kRowCount) {
+			return;
+		}
+		const auto& r = kRows[a_row];
+		a_value = Clamp(r, a_value);
+		if (g_globals[a_row]) {
+			if (g_globals[a_row]->value != a_value) {
+				SKSE::log::info("Setting {} ({}) {} -> {}", r.iniKey, r.edid, g_globals[a_row]->value, a_value);
+				g_globals[a_row]->value = a_value;
+			}
+		}
+		g_dirty = true;
+		g_changedAt = clock::now();
+	}
+
+	void ResetToDefaults()
+	{
+		for (std::size_t i = 0; i < kRowCount; ++i) {
+			if (g_globals[i]) {
+				g_globals[i]->value = kRows[i].def;
+			}
+		}
+		SKSE::log::info("All settings reset to the defaults");
+		Save();
+	}
+
+	void Save()
+	{
+		g_dirty = false;
+		std::error_code ec;
+		std::filesystem::create_directories(std::filesystem::path(kIni).parent_path(), ec);
+		std::ofstream out(kIni, std::ios::trunc);
+		if (!out) {
+			SKSE::log::error("Could not write {}", kIni);
+			return;
+		}
+		out << "; Missives 2026 settings. The same values are on the Missives pages of the SKSE Menu Framework; changes there are written here.\n";
+		out << "; The values are written back into Missives.esp's global variables every time a game starts or loads.\n";
+		const char* last = nullptr;
+		for (std::size_t i = 0; i < kRowCount; ++i) {
+			const auto& r = kRows[i];
+			if (!last || std::string_view(last) != r.loaderSection) {
+				out << "\n[" << r.loaderSection << "]\n";
+				last = r.loaderSection;
+			}
+			out << std::format("{}={}\n", r.iniKey, Value(i));
+		}
+		SKSE::log::info("Settings saved to {}", kIni);
+	}
+
+	void Flush()
+	{
+		if (g_dirty && clock::now() - g_changedAt > 1s) {
+			Save();
+		}
+	}
+
+	void Init()
+	{
+		auto* dh = RE::TESDataHandler::GetSingleton();
+		g_pluginLoaded = dh && dh->LookupModByName(kPlugin) != nullptr;
+		if (!g_pluginLoaded) {
+			SKSE::log::warn("{} is not loaded: nothing to configure. (A Papyrus 'File \"Missives.esp\" does not exist' line in your log comes from another mod asking for it.)", kPlugin);
+			g_status = "Missives.esp is not loaded";
+			return;
+		}
+		std::size_t missing = 0;
+		for (std::size_t i = 0; i < kRowCount; ++i) {
+			auto* f = FromFile(kPlugin, kRows[i].localId);
+			g_globals[i] = f ? f->As<RE::TESGlobal>() : nullptr;
+			if (!g_globals[i]) {
+				++missing;
+				SKSE::log::warn("Global {} ({:06X}) not found in {}: that setting is skipped", kRows[i].edid, kRows[i].localId, kPlugin);
+			}
+		}
+		SKSE::log::info("Missives.esp found; {} of {} settings resolved", kRowCount - missing, kRowCount);
+		g_status = std::format("{} of {} settings found", kRowCount - missing, kRowCount);
+	}
+
+	void OnGameStart()
+	{
+		if (!g_pluginLoaded) {
+			return;
+		}
+		Map own;
+		if (ReadIni(kIni, own)) {
+			std::size_t applied = 0;
+			for (std::size_t i = 0; i < kRowCount; ++i) {
+				const auto& r = kRows[i];
+				auto        it = own.find(std::string(r.loaderSection) + '\x01' + r.iniKey);
+				if (it == own.end() || !g_globals[i]) {
+					continue;
+				}
+				try {
+					g_globals[i]->value = Clamp(r, std::stof(it->second));
+					++applied;
+				} catch (...) {
+					SKSE::log::warn("Missives.ini: bad value '{}' for {}, kept {}", it->second, r.iniKey, g_globals[i]->value);
+				}
+			}
+			SKSE::log::info("Applied {} settings from {}", applied, kIni);
+			g_status = std::format("applied {} settings from the ini", applied);
+			return;
+		}
+		// First run. An old Settings Loader file wins (the user already configured Missives through it); otherwise keep what this game holds
+		// (the old MCM's values live in the save) and write that out, so installing this mid-game loses nothing.
+		Map loader;
+		if (ReadIni(kLoaderIni, loader)) {
+			std::size_t imported = 0;
+			for (std::size_t i = 0; i < kRowCount; ++i) {
+				const auto& r = kRows[i];
+				auto        it = loader.find(std::string(r.loaderSection) + '\x01' + r.loaderKey);
+				if (it == loader.end() || !g_globals[i]) {
+					continue;
+				}
+				try {
+					g_globals[i]->value = Clamp(r, std::stof(it->second));
+					++imported;
+				} catch (...) {
+				}
+			}
+			SKSE::log::info("First run: imported {} settings from the Settings Loader file {}", imported, kLoaderIni);
+			g_status = std::format("imported {} settings from the Settings Loader file", imported);
+		} else {
+			SKSE::log::info("First run: no ini yet, keeping the values this game holds and writing them out");
+			g_status = "first run: kept the values from this game";
+		}
+		Save();
+	}
+}
