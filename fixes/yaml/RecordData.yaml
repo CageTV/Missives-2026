@@ -1,0 +1,20 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.41
+ModKey: Missives 2026 - Fixes.esp
+GameRelease: SkyrimSE
+ModHeader:
+  Stats:
+    Version: 1.7
+  Flags:
+  - Small
+  Author: Missives 2026
+  Description: Fixes for Missives 2.03 (requires Missives.esp). Track-down quests now complete or fail properly in the journal; Nurelion (White Phial) is never chosen as a target.
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: Update.esm
+    FileSize: 0
+  - Master: Missives.esp
+    FileSize: 0
+  INTV: 1

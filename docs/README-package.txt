@@ -1,4 +1,4 @@
-Missives 2026 0.1.1
+Missives 2026 0.2.0
 ===================
 
 An update layer for Missives (Nexus 17576) by IronDusk33. It changes no records and ships no Missives plugin: it adds native settings and
@@ -22,12 +22,16 @@ WHAT IT DOES
    - Board refresh: an empty entry in a quest list (a patch removed from a running game) no longer aborts the whole refresh.
    - The board stayed blocked after a save/load during a refresh ("clicking the board does nothing", fixed only by disable/enable): the block is now
      cleared when the board area loads and by a 30 second watchdog.
+   - Missives 2026 - Fixes.esp (ESL-flagged, overrides only, needs Missives.esp): the hunt quests (vampire, thief, fugitive) never had
+     the Quest Completed / Quest Failed flag on their final stages, so finished or failed hunts stayed in the journal (the vampire hunt
+     on both stages). All 27 now set them, like every other quest type already did. Nurelion (White Phial) can no longer be picked
+     as a delivery target (he is incapacitated once that quest is done).
    - Many unguarded calls on possibly empty aliases / properties were guarded.
 
 INSTALL
 -------
 Requires Missives 2.03, SKSE, Address Library and SKSE Menu Framework. Built for Skyrim 1.6.1170 and 1.7.x (SE/AE, one DLL).
-1. Install this mod AFTER Missives so its files win (MO2: put it below Missives in the left pane, or let it overwrite).
+1. Install this mod AFTER Missives and enable Missives 2026 - Fixes.esp below Missives.esp (and below any Missives patch) so its files win (MO2: put it below Missives in the left pane, or let it overwrite).
 2. DISABLE "Missives - Settings Loader" (this replaces it; it also ships a _M_MCM script that would clash).
 3. Start the game, open the SKSE Menu Framework, section "Missives".
 Missives - Worldspace Additions keeps working as before.

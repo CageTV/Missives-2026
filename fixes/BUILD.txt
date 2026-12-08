@@ -1,0 +1,4 @@
+Missives 2026 - Fixes.esp is built from fixes/yaml with Spriggit:
+  bash tools/spriggit-cli.sh deserialize --InputPath fixes/yaml --OutputPath "fixes/Missives 2026 - Fixes.esp" --PackageName Spriggit.Yaml.Skyrim --PackageVersion 0.41.0
+The yaml holds 27 quest overrides (copies of the Missives 2.03 quests with the stage flags set) and the people forbidden list with Nurelion added.
+It is ESL-flagged (overrides only). Verify by re-serializing (--GameRelease SkyrimSE) and diffing against fixes/yaml.

@@ -22,3 +22,10 @@ Worldspace Additions (another author's page, 8 patches) is untouched. IronDusk33
 Bug list read in Chrome (86 reports, titles of ~80, a few threads in full). Added: board unblock on load + 30 s watchdog (reports "clicking the board does nothing / disable-enable fixes it").
 NOT fixable here (quest data in Missives.esp or other mods): missing/destroyed vampire locations, missing map markers, inaccessible/hostile/hidden-cell targets,
 Rorik staying indoors, letter-delivery dialogue conflicts (Voice and Quest expansion), Notice Board and Open Cities conflicts. Test item: board responds on first click after load.
+
+## 0.2.0 (2026-12-08): Fixes plugin
+`Missives 2026 - Fixes.esp` (fixes/yaml, ESL flag, masters Skyrim/Update/Missives): 27 quest overrides (Track Vampire stage 100 CompleteQuest + 105 FailQuest; Track Thief/Fugitive 105 FailQuest)
+and Nurelion added to _M_ListPeopleForbidden. Verified by byte read (TES4 flag 0x200, 27 QUST + 1 FLST), re-serialize round-trip, and diff of all 27 quests against the originals (flags only).
+Source of the finding: Nexus bug "Vampire Hunt not completing" (Spark22551: the track-down quests lack Quest Completed / Quest Failed). Arvel the Swift was already on the forbidden list:
+his "ring for a dead NPC" report has another cause (open). Not done: Hall of the Vigilant turn-in (destroyed by Dawnguard), blank/unmarked locations from other mods, soul gems with YASTM/Rustic Soulgems (gem forms).
+TEST: take, finish and fail one hunt of each type; the journal entry must move to completed/failed. Enable the plugin below Missives.esp.

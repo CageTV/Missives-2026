@@ -1,0 +1,244 @@
+FormKey: 0382EB:Missives.esp
+EditorID: _M_QuestRiftTrackVampire
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _M_QuestTrackVampire
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Den
+      Object: 0382EB:Missives.esp
+      Alias: 3
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_DenMarker
+      Object: 0382EB:Missives.esp
+      Alias: 5
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_HallMarker
+      Object: 0382EB:Missives.esp
+      Alias: 9
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Hold
+      Object: 0382EB:Missives.esp
+      Alias: 0
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Inn
+      Object: 0382EB:Missives.esp
+      Alias: 2
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_InnMarker
+      Object: 0382EB:Missives.esp
+      Alias: 4
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Missive
+      Object: 0382EB:Missives.esp
+      Alias: 8
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_MissiveBoard
+      Object: 0382EB:Missives.esp
+      Alias: 7
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Vampire
+      Object: 0382EB:Missives.esp
+      Alias: 6
+    - MutagenObjectType: ScriptObjectProperty
+      Name: ItemReward
+      Object: 036790:Missives.esp
+  FileName: _M_QuestTrackVampire
+  Fragments:
+  - Stage: 20
+    Unknown2: 1
+    ScriptName: _M_QuestTrackVampire
+    FragmentName: Fragment_0
+  - Stage: 40
+    Unknown2: 1
+    ScriptName: _M_QuestTrackVampire
+    FragmentName: Fragment_1
+  - Stage: 100
+    Unknown2: 1
+    ScriptName: _M_QuestTrackVampire
+    FragmentName: Fragment_2
+  - Stage: 105
+    Unknown2: 1
+    ScriptName: _M_QuestTrackVampire
+    FragmentName: Fragment_4
+  - Stage: 110
+    Unknown2: 1
+    ScriptName: _M_QuestTrackVampire
+    FragmentName: Fragment_5
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 0382EB:Missives.esp
+      Alias: 6
+    Scripts:
+    - Name: _M_AliasBossScript
+      Properties:
+      - MutagenObjectType: ScriptIntProperty
+        Name: stage
+        Data: 40
+  - Property:
+      Name: ''
+      Object: 0382EB:Missives.esp
+      Alias: 8
+    Scripts:
+    - Name: _M_AliasMissiveScript
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _M_MessageDiscard
+        Object: 002860:Missives.esp
+Name:
+  TargetLanguage: English
+  Value: Track Vampire
+Type: Misc
+Stages:
+- Flags:
+  - StartUpStage
+- Index: 20
+  LogEntries:
+  - Flags: []
+- Index: 40
+  LogEntries:
+  - Flags: []
+- Index: 100
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+- Index: 105
+  LogEntries:
+  - Flags:
+    - FailQuest
+- Index: 110
+  LogEntries:
+  - Flags: []
+Objectives:
+- Index: 20
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Track down and kill the Vampire in <Alias=Hold>
+- Index: 40
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Report the Vampire's death to a Vigilant of Stendarr
+  Targets:
+  - AliasID: 9
+NextAliasID: 10
+Aliases:
+- Type: Location
+  Name: Hold
+  Flags:
+  - StoresText
+  - AllowReserved
+  SpecificLocation: 01676C:Skyrim.esm
+- ID: 2
+  Type: Location
+  Name: Inn
+  Flags:
+  - StoresText
+  - AllowReserved
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetInCurrentLocAliasConditionData
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: LocationHasKeywordConditionData
+      Keyword: 01CB87:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: LocationHasRefTypeConditionData
+      LocationReferenceType: 01BDF1:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: NotEqualTo
+    Data:
+      MutagenObjectType: GetInCurrentLocFormListConditionData
+      FormList: 019C26:Missives.esp
+    ComparisonValue: 1
+- ID: 3
+  Type: Location
+  Name: Den
+  Flags:
+  - StoresText
+  - AllowReserved
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetInCurrentLocAliasConditionData
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: LocationHasKeywordConditionData
+      Keyword: 0130EB:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: LocationHasRefTypeConditionData
+      LocationReferenceType: 01BDF1:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: NotEqualTo
+    Data:
+      MutagenObjectType: GetInCurrentLocFormListConditionData
+      FormList: 019C26:Missives.esp
+    ComparisonValue: 1
+- ID: 4
+  Name: InnMarker
+  Flags:
+  - AllowReserved
+  Location:
+    AliasID: 2
+    RefType: 01BDF1:Skyrim.esm
+  VoiceTypes: Null
+- ID: 5
+  Name: DenMarker
+  Flags:
+  - AllowReserved
+  Location:
+    AliasID: 3
+    RefType: 01BDF1:Skyrim.esm
+  VoiceTypes: Null
+- ID: 6
+  Name: Vampire
+  Flags:
+  - StoresText
+  - UsesStoredText
+  CreateReferenceToObject:
+    Object: 035767:Missives.esp
+    AliasID: 4
+  DisplayName: 035769:Missives.esp
+  PackageData:
+  - 0382EC:Missives.esp
+  VoiceTypes: Null
+- ID: 7
+  Name: MissiveBoard
+  Flags:
+  - MatchingRefInLoadedArea
+  - AllowReserved
+  - MatchingRefClosest
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetIsIDConditionData
+      Object: 0012CB:Missives.esp
+    ComparisonValue: 1
+  VoiceTypes: Null
+- ID: 8
+  Name: Missive
+  Flags:
+  - QuestObject
+  - StoresText
+  - UsesStoredText
+  CreateReferenceToObject:
+    Object: 0331A7:Missives.esp
+    AliasID: 7
+    Create: In
+  VoiceTypes: Null
+- ID: 9
+  Name: HallMarker
+  Flags: []
+  ForcedReference: 0C342A:Skyrim.esm
+  VoiceTypes: Null

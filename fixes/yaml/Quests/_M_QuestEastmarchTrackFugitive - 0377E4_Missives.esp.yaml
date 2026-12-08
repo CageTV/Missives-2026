@@ -1,0 +1,325 @@
+FormKey: 0377E4:Missives.esp
+EditorID: _M_QuestEastmarchTrackFugitive
+VirtualMachineAdapter:
+  Scripts:
+  - Name: _M_QuestTrackFugitiveScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Criminal
+      Object: 0377E4:Missives.esp
+      Alias: 9
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Hold
+      Object: 0377E4:Missives.esp
+      Alias: 0
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Inn1
+      Object: 0377E4:Missives.esp
+      Alias: 3
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Inn2
+      Object: 0377E4:Missives.esp
+      Alias: 4
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_InnMarker1
+      Object: 0377E4:Missives.esp
+      Alias: 5
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_InnMarker2
+      Object: 0377E4:Missives.esp
+      Alias: 6
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Jarl
+      Object: 0377E4:Missives.esp
+      Alias: 8
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Missive
+      Object: 0377E4:Missives.esp
+      Alias: 11
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_MissiveBoard
+      Object: 0377E4:Missives.esp
+      Alias: 10
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_OtherHold
+      Object: 0377E4:Missives.esp
+      Alias: 2
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alias_Steward
+      Object: 0377E4:Missives.esp
+      Alias: 7
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Gold001
+      Object: 00000F:Skyrim.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GoldReward
+      Object: 034C9C:Missives.esp
+  FileName: _M_QuestTrackFugitiveScript
+  Fragments:
+  - Stage: 20
+    Unknown2: 1
+    ScriptName: _M_QuestTrackFugitiveScript
+    FragmentName: Fragment_0
+  - Stage: 40
+    Unknown2: 1
+    ScriptName: _M_QuestTrackFugitiveScript
+    FragmentName: Fragment_2
+  - Stage: 100
+    Unknown2: 1
+    ScriptName: _M_QuestTrackFugitiveScript
+    FragmentName: Fragment_4
+  - Stage: 105
+    Unknown2: 1
+    ScriptName: _M_QuestTrackFugitiveScript
+    FragmentName: Fragment_6
+  - Stage: 110
+    Unknown2: 1
+    ScriptName: _M_QuestTrackFugitiveScript
+    FragmentName: Fragment_8
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 0377E4:Missives.esp
+      Alias: 9
+    Scripts:
+    - Name: _M_AliasBossScript
+      Properties:
+      - MutagenObjectType: ScriptIntProperty
+        Name: stage
+        Data: 40
+  - Property:
+      Name: ''
+      Object: 0377E4:Missives.esp
+      Alias: 11
+    Scripts:
+    - Name: _M_AliasMissiveScript
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: _M_MessageDiscard
+        Object: 002860:Missives.esp
+Name:
+  TargetLanguage: English
+  Value: Track Fugitive
+Type: Misc
+Stages:
+- Flags:
+  - StartUpStage
+- Index: 20
+  LogEntries:
+  - Flags: []
+- Index: 40
+  LogEntries:
+  - Flags: []
+- Index: 100
+  LogEntries:
+  - Flags:
+    - CompleteQuest
+- Index: 105
+  LogEntries:
+  - Flags:
+    - FailQuest
+- Index: 110
+  LogEntries:
+  - Flags: []
+Objectives:
+- Index: 20
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Track down and kill the fugitive in <Alias=OtherHold>
+- Index: 40
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Collect bounty from <Alias=Steward>
+  Targets:
+  - AliasID: 7
+- Index: 41
+  Flags: []
+  DisplayText:
+    TargetLanguage: English
+    Value: Collect bounty from <Alias=Jarl>
+  Targets:
+  - AliasID: 8
+NextAliasID: 12
+Aliases:
+- Type: Location
+  Name: Hold
+  Flags:
+  - StoresText
+  - AllowReserved
+  SpecificLocation: 01676A:Skyrim.esm
+- ID: 2
+  Type: Location
+  Name: OtherHold
+  Flags:
+  - StoresText
+  - AllowReserved
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: LocationHasKeywordConditionData
+      Keyword: 016771:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Flags:
+    - OR
+    Data:
+      MutagenObjectType: GetInCurrentLocConditionData
+      Location: 01676D:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Flags:
+    - OR
+    Data:
+      MutagenObjectType: GetInCurrentLocConditionData
+      Location: 01676C:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Flags:
+    - OR
+    Data:
+      MutagenObjectType: GetInCurrentLocConditionData
+      Location: 01676B:Skyrim.esm
+    ComparisonValue: 1
+- ID: 3
+  Type: Location
+  Name: Inn1
+  Flags:
+  - StoresText
+  - AllowReserved
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetInCurrentLocAliasConditionData
+      LocationAliasIndex: 2
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: LocationHasKeywordConditionData
+      Keyword: 01CB87:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: LocationHasRefTypeConditionData
+      LocationReferenceType: 01BDF1:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: NotEqualTo
+    Data:
+      MutagenObjectType: GetInCurrentLocFormListConditionData
+      FormList: 019C26:Missives.esp
+    ComparisonValue: 1
+- ID: 4
+  Type: Location
+  Name: Inn2
+  Flags:
+  - StoresText
+  - AllowReserved
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetInCurrentLocAliasConditionData
+      LocationAliasIndex: 2
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: LocationHasKeywordConditionData
+      Keyword: 01CB87:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: LocationHasRefTypeConditionData
+      LocationReferenceType: 01BDF1:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    CompareOperator: NotEqualTo
+    Data:
+      MutagenObjectType: GetInCurrentLocFormListConditionData
+      FormList: 019C26:Missives.esp
+    ComparisonValue: 1
+- ID: 5
+  Name: InnMarker1
+  Flags:
+  - AllowReserved
+  Location:
+    AliasID: 3
+    RefType: 01BDF1:Skyrim.esm
+  VoiceTypes: Null
+- ID: 6
+  Name: InnMarker2
+  Flags:
+  - AllowReserved
+  Location:
+    AliasID: 4
+    RefType: 01BDF1:Skyrim.esm
+  VoiceTypes: Null
+- ID: 7
+  Name: Steward
+  Flags:
+  - Optional
+  - StoresText
+  - AllowReserved
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetInFactionConditionData
+      Faction: 050922:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetInCurrentLocAliasConditionData
+    ComparisonValue: 1
+  VoiceTypes: Null
+- ID: 8
+  Name: Jarl
+  Flags:
+  - StoresText
+  - AllowReserved
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetInFactionConditionData
+      Faction: 050920:Skyrim.esm
+    ComparisonValue: 1
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetInCurrentLocAliasConditionData
+    ComparisonValue: 1
+  VoiceTypes: Null
+- ID: 9
+  Name: Criminal
+  Flags:
+  - StoresText
+  - UsesStoredText
+  CreateReferenceToObject:
+    Object: 035765:Missives.esp
+    AliasID: 5
+    Level: Hard
+  DisplayName: 034739:Missives.esp
+  PackageData:
+  - 0377E5:Missives.esp
+  VoiceTypes: Null
+- ID: 10
+  Name: MissiveBoard
+  Flags:
+  - MatchingRefInLoadedArea
+  - MatchingRefClosest
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: GetIsIDConditionData
+      Object: 0012CB:Missives.esp
+    ComparisonValue: 1
+  VoiceTypes: Null
+- ID: 11
+  Name: Missive
+  Flags:
+  - QuestObject
+  - StoresText
+  - UsesStoredText
+  CreateReferenceToObject:
+    Object: 0331A8:Missives.esp
+    AliasID: 10
+    Create: In
+  VoiceTypes: Null

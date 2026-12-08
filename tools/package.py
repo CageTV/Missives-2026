@@ -1,5 +1,5 @@
 """Stages the package: python tools/package.py <version> [--install <mod folder>]
-Layout (an add-on over Missives 2.03): SKSE/Plugins/Missives2026.dll, Scripts/*.pex, Scripts/Source/*.psc, README.txt, LICENSE.txt, NOTICE.txt.
+Layout (an add-on over Missives 2.03): Missives 2026 - Fixes.esp, SKSE/Plugins/Missives2026.dll, Scripts/*.pex, Scripts/Source/*.psc, README.txt, LICENSE.txt, NOTICE.txt.
 Writes release/Missives 2026 <version>/ and a zip next to it."""
 import os, shutil, sys, zipfile
 
@@ -20,6 +20,7 @@ src = os.path.join(HERE, "scripts", "src")
 for f in sorted(os.listdir(src)):
     if f.lower().endswith(".psc"):
         shutil.copy2(os.path.join(src, f), os.path.join(stage, "Scripts/Source", f))
+shutil.copy2(os.path.join(HERE, "fixes", "Missives 2026 - Fixes.esp"), os.path.join(stage, "Missives 2026 - Fixes.esp"))
 shutil.copy2(os.path.join(HERE, "docs", "README-package.txt"), os.path.join(stage, "README.txt"))
 shutil.copy2(os.path.join(HERE, "docs", "NOTICE.txt"), os.path.join(stage, "NOTICE.txt"))
 shutil.copy2(os.path.join(HERE, "LICENSE.txt"), os.path.join(stage, "LICENSE.txt"))
