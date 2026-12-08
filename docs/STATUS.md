@@ -17,3 +17,8 @@ the `Disable` on a timeout).
 **Open / not done**: the Nexus bugs tab was not readable (browser extension offline), so the fixes come from reading the code, not from the reports.
 Worldspace Additions (another author's page, 8 patches) is untouched. IronDusk33's permission to publish modified scripts is unconfirmed:
 **do not upload until it is**. Nothing is pushed anywhere; no GitHub repo created.
+
+## 0.1.1 (2026-12-08)
+Bug list read in Chrome (86 reports, titles of ~80, a few threads in full). Added: board unblock on load + 30 s watchdog (reports "clicking the board does nothing / disable-enable fixes it").
+NOT fixable here (quest data in Missives.esp or other mods): missing/destroyed vampire locations, missing map markers, inaccessible/hostile/hidden-cell targets,
+Rorik staying indoors, letter-delivery dialogue conflicts (Voice and Quest expansion), Notice Board and Open Cities conflicts. Test item: board responds on first click after load.

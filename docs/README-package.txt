@@ -1,4 +1,4 @@
-Missives 2026 0.1.0
+Missives 2026 0.1.1
 ===================
 
 An update layer for Missives (Nexus 17576) by IronDusk33. It changes no records and ships no Missives plugin: it adds native settings and
@@ -20,6 +20,8 @@ WHAT IT DOES
      afterwards (at most 60 seconds), only if it still exists.
    - Gathering quests: a player already carrying exactly the required amount was not told to hand them in (> instead of >=).
    - Board refresh: an empty entry in a quest list (a patch removed from a running game) no longer aborts the whole refresh.
+   - The board stayed blocked after a save/load during a refresh ("clicking the board does nothing", fixed only by disable/enable): the block is now
+     cleared when the board area loads and by a 30 second watchdog.
    - Many unguarded calls on possibly empty aliases / properties were guarded.
 
 INSTALL

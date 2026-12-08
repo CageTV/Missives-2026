@@ -108,6 +108,39 @@ t = rep(t, """	while(QuestIndex < QuestList.GetSize())""", """	if(!QuestList)
 		return
 	endIf
 	while(QuestIndex < QuestList.GetSize())""", label="activator list guard")
+# the board is blocked while the refresh runs; BlockActivation is saved with the game, so a save, a load or a stalled script in the middle left the
+# board dead for good ("clicking the board does nothing", "disable/enable fixes it"). Unblock when the trigger loads, and let a watchdog unblock it.
+t = rep(t, """Event OnTriggerEnter(ObjectReference akActionRef)""", """Event OnLoad()
+	; a game saved or loaded during a refresh keeps the block: clear it
+	if(MissiveBoard)
+		MissiveBoard.BlockActivation(false)
+	endIf
+endEvent
+
+Event OnUpdate()
+	; watchdog: the refresh did not finish within 30 s, never leave the board blocked
+	if(MissiveBoard)
+		MissiveBoard.BlockActivation(false)
+	endIf
+endEvent
+
+Event OnTriggerEnter(ObjectReference akActionRef)""", label="activator onload")
+t = rep(t, """		if(MissiveBoard)
+			MissiveBoard.BlockActivation(true)
+		else""", """		if(MissiveBoard)
+			MissiveBoard.BlockActivation(true)
+			RegisterForSingleUpdate(30.0)
+		else""", label="activator watchdog")
+t = rep(t, """		if(MissiveBoard)
+			MissiveBoard.BlockActivation(false)
+		endIf
+
+		Debug.Trace("Missives: Quests Updated")""", """		UnregisterForUpdate()
+		if(MissiveBoard)
+			MissiveBoard.BlockActivation(false)
+		endIf
+
+		Debug.Trace("Missives: Quests Updated")""", label="activator unreg")
 save("_M_ActivatorScript", t)
 
 # ---- Alias: gathering counter -----------------------------------------------------------------------------------------------
