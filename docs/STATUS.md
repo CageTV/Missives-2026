@@ -38,3 +38,6 @@ Vampire hunt: the reward is given when the vampire dies (stage 40 now runs stage
 
 ## 0.2.3 (2026-12-09)
 Scripts: the board refresh reads the quest list size once instead of on every pass; the hunt cleanup waits in 2 s steps (at most 30) instead of 1 s steps (at most 60), halving its latent calls. Same behaviour. The scripts have no polling loops (event driven apart from the 30 s board watchdog that runs only during a refresh).
+
+## 0.3.0 (2026-12-09)
+FOMOD with three editions: Fixes plugin (override), Merged Missives.esp (the original with the fixes merged in, same FormIDs, tools/build_esps.py), ESL edition (all 2,083 records renumbered: 2,048 into 0x800-0xFFF and the 35 overflow below 0x800, header 1.71, new game only; esl/remap.json is the record of the renumber). The DLL picks the id column by whether Missives.esp is light. Not tested in game: merged and ESL editions.

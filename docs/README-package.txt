@@ -1,8 +1,8 @@
-Missives 2026 0.2.3
+Missives 2026 0.3.0
 ===================
 
-An update layer for Missives (Nexus 17576) by IronDusk33. It changes no records and ships no Missives plugin: it adds native settings and
-fixes the quest scripts. Install it on top of Missives 2.03.
+An update layer for Missives (Nexus 17576) by IronDusk33. It adds native settings, fixes the quest scripts and fixes quest data, with a choice
+of three plugin editions (see INSTALL). Install it on top of Missives 2.03.
 
 WHAT IT DOES
 ------------
@@ -26,15 +26,21 @@ WHAT IT DOES
      the Quest Completed / Quest Failed flag on their final stages, so finished or failed hunts stayed in the journal (the vampire hunt
      on both stages). All 27 now set them, like every other quest type already did. Nurelion (White Phial) can no longer be picked
      as a delivery target (he is incapacitated once that quest is done).
+   - The vampire hunt pays out when the vampire dies: Dawnguard destroys the Hall of the Vigilant and may leave no Vigilant to report to.
    - Many unguarded calls on possibly empty aliases / properties were guarded.
 
 INSTALL
 -------
 Requires Missives 2.03, SKSE, Address Library and SKSE Menu Framework. Built for Skyrim 1.6.1170 and 1.7.x (SE/AE, one DLL).
-1. Install this mod AFTER Missives and enable Missives 2026 - Fixes.esp below Missives.esp (and below any Missives patch) so its files win (MO2: put it below Missives in the left pane, or let it overwrite).
-2. DISABLE "Missives - Settings Loader" (this replaces it; it also ships a _M_MCM script that would clash).
-3. Start the game, open the SKSE Menu Framework, section "Missives".
-Missives - Worldspace Additions keeps working as before.
+Install with a mod manager (the installer asks which edition you want):
+  Fixes plugin (recommended): keeps the original Missives.esp and adds "Missives 2026 - Fixes.esp" below it (and below any Missives patch).
+  Merged Missives.esp: the original with the fixes merged in. Same FormIDs, same file name, so saves and every patch keep working; one plugin less.
+  ESL edition: the same, renumbered into the light range. NEW GAME ONLY, and not with Missives - Worldspace Additions or any other plugin that
+  has Missives.esp as a master (they would point at the wrong records and need their own light versions). Needs SE/AE 1.6.1130 or newer.
+For the merged and ESL editions install this mod above the original Missives in your mod manager so that its Missives.esp wins.
+Then DISABLE "Missives - Settings Loader" (this replaces it; it also ships a _M_MCM script that would clash).
+Start the game, open the SKSE Menu Framework, section "Missives".
+Missives - Worldspace Additions keeps working as before (not with the ESL edition).
 The old MCM entry disappears (the _M_MCM script is a do-nothing stub that only keeps the plugin's binding valid).
 Existing saves: settings carry over. Quests that are ALREADY stuck in a journal are not repaired by this; new ones now clean up properly.
 

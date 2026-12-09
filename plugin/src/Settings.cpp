@@ -64,7 +64,8 @@ namespace Settings
 			return std::clamp(a_v, a_r.lo, a_r.hi);
 		}
 
-		RE::TESForm* FromFile(std::string_view a_file, RE::FormID a_localId)
+		// a_localId is the FormID in the regular Missives.esp, a_lightId the one in the light (ESL) version: the file decides
+		RE::TESForm* FromFile(std::string_view a_file, RE::FormID a_localId, RE::FormID a_lightId)
 		{
 			auto* dh = RE::TESDataHandler::GetSingleton();
 			auto* file = dh ? dh->LookupModByName(a_file) : nullptr;
@@ -73,7 +74,7 @@ namespace Settings
 			}
 			RE::FormID full = 0;
 			if (file->IsLight()) {
-				full = 0xFE000000u | (static_cast<RE::FormID>(file->GetSmallFileCompileIndex()) << 12) | (a_localId & 0xFFFu);
+				full = 0xFE000000u | (static_cast<RE::FormID>(file->GetSmallFileCompileIndex()) << 12) | (a_lightId & 0xFFFu);
 			} else {
 				full = (static_cast<RE::FormID>(file->GetCompileIndex()) << 24) | (a_localId & 0x00FFFFFFu);
 			}
@@ -195,7 +196,7 @@ namespace Settings
 		}
 		std::size_t missing = 0;
 		for (std::size_t i = 0; i < kRowCount; ++i) {
-			auto* f = FromFile(kPlugin, kRows[i].localId);
+			auto* f = FromFile(kPlugin, kRows[i].localId, kRows[i].lightId);
 			g_globals[i] = f ? f->As<RE::TESGlobal>() : nullptr;
 			if (!g_globals[i]) {
 				++missing;
