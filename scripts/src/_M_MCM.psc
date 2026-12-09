@@ -3,6 +3,9 @@
 ;(Missives - Settings Loader also ships a _M_MCM.pex; disable that mod, this DLL replaces it.)
 Scriptname _M_MCM extends Quest
 
+String Property ModName Auto
+String[] Property Pages Auto
+
 GlobalVariable Property _M_GlobalQuestRefresh Auto
 GlobalVariable Property _M_GlobalQuestChanceLow Auto
 GlobalVariable Property _M_GlobalQuestChanceMed Auto

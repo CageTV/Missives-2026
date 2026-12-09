@@ -29,3 +29,6 @@ and Nurelion added to _M_ListPeopleForbidden. Verified by byte read (TES4 flag 0
 Source of the finding: Nexus bug "Vampire Hunt not completing" (Spark22551: the track-down quests lack Quest Completed / Quest Failed). Arvel the Swift was already on the forbidden list:
 his "ring for a dead NPC" report has another cause (open). Not done: Hall of the Vigilant turn-in (destroyed by Dawnguard), blank/unmarked locations from other mods, soul gems with YASTM/Rustic Soulgems (gem forms).
 TEST: take, finish and fail one hunt of each type; the journal entry must move to completed/failed. Enable the plugin below Missives.esp.
+
+## 0.2.1 (2026-12-08)
+First in-game log (new game): DLL loaded, 34 of 34 settings resolved, ini applied, no Missives errors. Stub _M_MCM now declares ModName/Pages so the two "no longer contains that property" warnings go away. Scripts only; DLL and Fixes plugin unchanged.
