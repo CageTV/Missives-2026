@@ -4,6 +4,8 @@
   fixes/   Missives 2026 - Fixes.esp                                                   (edition 1: override of the original Missives.esp)
   merged/  Missives.esp = the original with the fixes merged in, same FormIDs          (edition 2: replaces the original plugin)
   esl/     Missives.esp = the same, renumbered into the light range                     (edition 3: new game only)
+  compat/  ids/ (Quest Edits compat plugin) and esl/ (light copies of the add-on patches)   (tools/build_compat.py, build/compat/)
+  mesh/    MissiveBoard.nif with fewer shapes                                                 (tools/make_board_mesh.py, build/mesh/)
   fomod/   info.xml, ModuleConfig.xml
 
 The two Missives.esp files come from tools/build_esps.py (build/esps/). --install copies the plain layout of edition 1 (the FOMOD itself is
@@ -38,6 +40,15 @@ for f in sorted(os.listdir(src)):
 put(os.path.join(HERE, "fixes", "Missives 2026 - Fixes.esp"), "fixes/Missives 2026 - Fixes.esp")
 put(os.path.join(ESPS, "merged", "Missives.esp"), "merged/Missives.esp")
 put(os.path.join(ESPS, "esl", "Missives.esp"), "esl/Missives.esp")
+CP = os.path.join(HERE, "build", "compat")
+QE_N = "Missives - Quest Edits for Unique Missive Boards.esp"
+DELIV_N = "Missives - Deliveries in Skyrim.esp"
+DQE_N = "Missives - Deliveries in Skyrim - Quest Edits for Unique Missive Boards.esp"
+COMPAT_N = "Missives 2026 - Quest Edits Compat.esp"
+put(os.path.join(CP, "ids", COMPAT_N), "compat/ids/" + COMPAT_N)
+for n in (QE_N, DELIV_N, DQE_N):
+    put(os.path.join(CP, "esl", n), "compat/esl/" + n)
+put(os.path.join(HERE, "build", "mesh", "MissiveBoard.nif"), "mesh/MissiveBoard.nif")
 put(os.path.join(HERE, "docs", "README-package.txt"), "README.txt")
 put(os.path.join(HERE, "docs", "NOTICE.txt"), "NOTICE.txt")
 put(os.path.join(HERE, "LICENSE.txt"), "LICENSE.txt")
@@ -50,6 +61,80 @@ ESL_WARNING = ("WARNING: for a NEW GAME only, and only if you use no patch for M
                "Every record is renumbered, so an existing save that has Missives in it will break, and Missives - Worldspace Additions and any other plugin that "
                "lists Missives.esp as a master will point at the wrong records (they need their own light versions). Needs Skyrim SE/AE 1.6.1130 or newer "
                "(not Skyrim VR). Install this mod above the original Missives in your mod manager so that this Missives.esp wins.")
+
+
+QE_DESC = ("Missives - Quest Edits for Unique Missive Boards (Missile, Nexus 112095) edits the board condition of every Missives quest so that replaced "
+           "boards (Boards Redone, Witcher boards, Unique Missive Boards) keep working. It edits the same 27 hunt quests as this mod's fixes, so whichever "
+           "plugin loads last would silently undo the other. Fixes / Merged edition: installs 'Missives 2026 - Quest Edits Compat.esp', the 27 quests with "
+           "both changes (it loads after both: do not move it above Quest Edits). ESL edition: installs a light copy of Quest Edits under the same file name "
+           "(it overwrites the original; our 27 quests are already forwarded in it). Pre-selected when the original is active in your mod list.")
+DELIV_DESC = ("Missives are in Skyrim (lordmentat, Nexus 82753): keeps letter, potion and weapon deliveries in the main holds. ESL edition only: a light copy "
+              "of the plugin under the same file name, renumbered for the light Missives.esp (it overwrites the original). With the Fixes / Merged edition "
+              "the original plugin keeps working untouched. Used with permission; modelled on lordmentat's plugin (credit to lordmentat). Pre-selected when the original is active.")
+DQE_DESC = ("The patch that lets 'Missives are in Skyrim' and 'Quest Edits' work together (Missile, part of Nexus 112095). ESL edition only; needs both plugins "
+            "above. A light copy under the same file name. Pre-selected when the original is active.")
+MESH_DESC = ("The original board mesh of Missives draws 12 shapes plus 6 LOD shapes; nine of them are separate paper notes. This optional replacement "
+             "merges the notes that share a texture (9 notes -> 4 shapes), so a board draws 5 fewer shapes. Nothing moves: every vertex, normal, triangle, texture "
+             "path and the collision are identical (checked with an independent importer). Retextures such as Missives - Notes Retexture keep working. "
+             "Do not install it together with another mod that replaces MissiveBoard.nif (The Witcher Board HD, Diverse Witcher Boards): the one with the higher "
+             "priority wins. Boards Redone does not replace this file, so it works together. The gain is small (a handful of draw calls while a board is on screen).")
+
+
+def plugin_xml(name, desc, flag, file, esl_only=False):
+    notusable = ""
+    if esl_only:
+        notusable = ("<pattern><dependencies><flagDependency flag=\"edition\" value=\"fixes\"/></dependencies><type name=\"NotUsable\"/></pattern>"
+                     "<pattern><dependencies><flagDependency flag=\"edition\" value=\"merged\"/></dependencies><type name=\"NotUsable\"/></pattern>")
+    return f"""            <plugin name="{escape(name)}">
+              <description>{escape(desc)}</description>
+              <conditionFlags><flag name="{flag}">On</flag></conditionFlags>
+              <typeDescriptor><dependencyType><defaultType name="Optional"/><patterns>{notusable}<pattern><dependencies operator="And"><fileDependency file="{escape(file)}" state="Active"/></dependencies><type name="Recommended"/></pattern></patterns></dependencyType></typeDescriptor>
+            </plugin>
+"""
+
+
+compat_step = f"""    <installStep name="Compatibility patches">
+      <optionalFileGroups order="Explicit">
+        <group name="Patches for add-ons of Missives (pre-selected when the original is in your mod list)" type="SelectAny">
+          <plugins order="Explicit">
+{plugin_xml("Quest Edits for Unique Missive Boards (Missile)", QE_DESC, "qe", QE_N)}{plugin_xml("Missives are in Skyrim (lordmentat), ESL edition only", DELIV_DESC, "deliv", DELIV_N, True)}{plugin_xml("Deliveries + Quest Edits patch, ESL edition only", DQE_DESC, "dqe", DQE_N, True)}          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+    <installStep name="Board mesh (optional)">
+      <optionalFileGroups order="Explicit">
+        <group name="Board mesh" type="SelectExactlyOne">
+          <plugins order="Explicit">
+            <plugin name="Original board mesh (default)">
+              <description>Keep the board mesh of Missives (or whichever board replacer you use).</description>
+              <typeDescriptor><type name="Recommended"/></typeDescriptor>
+            </plugin>
+            <plugin name="Board with fewer shapes (optional)">
+              <conditionFlags><flag name="board">merged</flag></conditionFlags>
+              <description>{escape(MESH_DESC)}</description>
+              <typeDescriptor><type name="Optional"/></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+"""
+
+
+def pattern(deps, files):
+    fl = "".join(f'<file source="{s}" destination="{d}"/>' for s, d in files)
+    return f"<pattern><dependencies operator=\"And\">{deps}</dependencies><files>{fl}</files></pattern>"
+
+
+fm = '<dependencies operator="Or"><flagDependency flag="edition" value="fixes"/><flagDependency flag="edition" value="merged"/></dependencies>'
+esl = '<flagDependency flag="edition" value="esl"/>'
+cond = ("  <conditionalFileInstalls><patterns>"
+        + pattern(fm + '<flagDependency flag="qe" value="On"/>', [("compat\\ids\\" + COMPAT_N, COMPAT_N)])
+        + pattern(esl + '<flagDependency flag="qe" value="On"/>', [("compat\\esl\\" + QE_N, QE_N)])
+        + pattern(esl + '<flagDependency flag="deliv" value="On"/>', [("compat\\esl\\" + DELIV_N, DELIV_N)])
+        + pattern(esl + '<flagDependency flag="qe" value="On"/><flagDependency flag="deliv" value="On"/><flagDependency flag="dqe" value="On"/>', [("compat\\esl\\" + DQE_N, DQE_N)])
+        + pattern('<flagDependency flag="board" value="merged"/>', [("mesh\\MissiveBoard.nif", "meshes\\Clutter\\Missives\\MissiveBoard.nif")])
+        + "</patterns></conditionalFileInstalls>\n")
 
 config = f"""<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
   <moduleName>{NAME}</moduleName>
@@ -65,16 +150,19 @@ config = f"""<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:n
         <group name="Which Missives plugin" type="SelectExactlyOne">
           <plugins order="Explicit">
             <plugin name="Fixes plugin (recommended)">
+              <conditionFlags><flag name="edition">fixes</flag></conditionFlags>
               <description>{escape(FIXES_DESC)}</description>
               <files><file source="fixes\\Missives 2026 - Fixes.esp" destination="Missives 2026 - Fixes.esp"/></files>
               <typeDescriptor><type name="Recommended"/></typeDescriptor>
             </plugin>
             <plugin name="Merged Missives.esp">
+              <conditionFlags><flag name="edition">merged</flag></conditionFlags>
               <description>{escape(MERGED_DESC)}</description>
               <files><file source="merged\\Missives.esp" destination="Missives.esp"/></files>
               <typeDescriptor><type name="Optional"/></typeDescriptor>
             </plugin>
             <plugin name="ESL edition (WARNING: read the description)">
+              <conditionFlags><flag name="edition">esl</flag></conditionFlags>
               <description>{escape(ESL_WARNING)}</description>
               <files><file source="esl\\Missives.esp" destination="Missives.esp"/></files>
               <typeDescriptor><type name="Optional"/></typeDescriptor>
@@ -83,13 +171,13 @@ config = f"""<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:n
         </group>
       </optionalFileGroups>
     </installStep>
-  </installSteps>
-</config>
+{compat_step}  </installSteps>
+{cond}</config>
 """
 info = f"""<fomod>
   <Name>{NAME}</Name>
   <Version>{ver}</Version>
-  <Description>An update layer for Missives (IronDusk33, Nexus 17576): native SKSE Menu Framework settings, quest fixes, and a choice of a fixes plugin, a merged Missives.esp or a light version.</Description>
+  <Description>An update layer for Missives (IronDusk33, Nexus 17576): native SKSE Menu Framework settings, quest fixes, and a choice of a fixes plugin, a merged Missives.esp or a light version, auto-detected patches for add-ons, and an optional board mesh with fewer shapes.</Description>
 </fomod>
 """
 os.makedirs(os.path.join(stage, "fomod"), exist_ok=True)
