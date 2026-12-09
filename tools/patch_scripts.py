@@ -315,6 +315,11 @@ endIf""", label="thief F2")
         t = rep(t, """Game.GetPlayer().AddItem(ItemReward)""", """if(ItemReward)
 Game.GetPlayer().AddItem(ItemReward)
 endIf""", label="vampire reward")
+    if name == "_M_QuestTrackVampire":
+        # 0.2.2: the Hall of the Vigilant is destroyed by Dawnguard and no Vigilant may be left to report to: the reward comes when the vampire dies
+        t = rep(t, """SetObjectiveCompleted(20)
+SetObjectiveDisplayed(40)""", """SetObjectiveCompleted(20)
+SetStage(100)""", label="vampire reward on death")
     save(name, t)
 
 print("patched scripts written to", DST)

@@ -1,4 +1,4 @@
-Missives 2026 0.2.1
+Missives 2026 0.2.2
 ===================
 
 An update layer for Missives (Nexus 17576) by IronDusk33. It changes no records and ships no Missives plugin: it adds native settings and

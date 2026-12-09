@@ -32,3 +32,6 @@ TEST: take, finish and fail one hunt of each type; the journal entry must move t
 
 ## 0.2.1 (2026-12-08)
 First in-game log (new game): DLL loaded, 34 of 34 settings resolved, ini applied, no Missives errors. Stub _M_MCM now declares ModName/Pages so the two "no longer contains that property" warnings go away. Scripts only; DLL and Fixes plugin unchanged.
+
+## 0.2.2 (2026-12-09)
+Vampire hunt: the reward is given when the vampire dies (stage 40 now runs stage 100), so the report to a Vigilant of Stendarr is no longer needed. Dawnguard destroys the Hall of the Vigilant and may leave no Vigilant to report to. Scripts only.

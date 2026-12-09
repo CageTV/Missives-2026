@@ -60,7 +60,7 @@ EndFunction
 Function Fragment_1()
 ;BEGIN CODE
 SetObjectiveCompleted(20)
-SetObjectiveDisplayed(40)
+SetStage(100)
 ;END CODE
 EndFunction
 ;END FRAGMENT
