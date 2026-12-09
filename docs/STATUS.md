@@ -15,8 +15,7 @@ the `Disable` on a timeout).
 6. 1.6.1170 / AE build of the DLL (only built through ng-build; same DLL claims SE and AE).
 
 **Open / not done**: the Nexus bugs tab was not readable (browser extension offline), so the fixes come from reading the code, not from the reports.
-Worldspace Additions (another author's page, 8 patches) is untouched. IronDusk33's permission to publish modified scripts is unconfirmed:
-**do not upload until it is**. Nothing is pushed anywhere; no GitHub repo created.
+Worldspace Additions (another author's page, 8 patches) is untouched. IronDusk33's permission: CONFIRMED 2026-12-09 (Missives' author instructions: Copyright (C) 2019 IronDusk33, GNU GPL v3, redistribute and modify allowed). Nothing is pushed anywhere; no GitHub repo created.
 
 ## 0.1.1 (2026-12-08)
 Bug list read in Chrome (86 reports, titles of ~80, a few threads in full). Added: board unblock on load + 30 s watchdog (reports "clicking the board does nothing / disable-enable fixes it").
