@@ -108,8 +108,8 @@ Stop()
 if(TargetRef)
 int Waited = 0
 bool Away = !TargetRef.Is3DLoaded()
-while(!Away && Waited < 60)
-Utility.Wait(1.0)
+while(!Away && Waited < 30)
+Utility.Wait(2.0)
 Waited += 1
 Away = !TargetRef.Is3DLoaded()
 endWhile

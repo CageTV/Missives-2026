@@ -63,7 +63,8 @@ Function UpdateQuests(float QuestChance, FormList QuestList)
 		Debug.Trace("Missives: a quest list property is empty; nothing to update")
 		return
 	endIf
-	while(QuestIndex < QuestList.GetSize())
+	int QuestCount = QuestList.GetSize()
+	while(QuestIndex < QuestCount)
 		if(Utility.RandomInt() < QuestChance)
 			Quest MissiveQuest = QuestList.GetAt(QuestIndex) as Quest
 

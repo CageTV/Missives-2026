@@ -62,8 +62,8 @@ Stop()
 if(TargetRef)
 int Waited = 0
 bool Away = !TargetRef.Is3DLoaded()
-while(!Away && Waited < 60)
-Utility.Wait(1.0)
+while(!Away && Waited < 30)
+Utility.Wait(2.0)
 Waited += 1
 Away = !TargetRef.Is3DLoaded()
 endWhile
@@ -107,7 +107,8 @@ t = rep(t, """	while(QuestIndex < QuestList.GetSize())""", """	if(!QuestList)
 		Debug.Trace("Missives: a quest list property is empty; nothing to update")
 		return
 	endIf
-	while(QuestIndex < QuestList.GetSize())""", label="activator list guard")
+	int QuestCount = QuestList.GetSize()
+	while(QuestIndex < QuestCount)""", label="activator list guard")
 # the board is blocked while the refresh runs; BlockActivation is saved with the game, so a save, a load or a stalled script in the middle left the
 # board dead for good ("clicking the board does nothing", "disable/enable fixes it"). Unblock when the trigger loads, and let a watchdog unblock it.
 t = rep(t, """Event OnTriggerEnter(ObjectReference akActionRef)""", """Event OnLoad()

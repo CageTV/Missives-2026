@@ -35,3 +35,6 @@ First in-game log (new game): DLL loaded, 34 of 34 settings resolved, ini applie
 
 ## 0.2.2 (2026-12-09)
 Vampire hunt: the reward is given when the vampire dies (stage 40 now runs stage 100), so the report to a Vigilant of Stendarr is no longer needed. Dawnguard destroys the Hall of the Vigilant and may leave no Vigilant to report to. Scripts only.
+
+## 0.2.3 (2026-12-09)
+Scripts: the board refresh reads the quest list size once instead of on every pass; the hunt cleanup waits in 2 s steps (at most 30) instead of 1 s steps (at most 60), halving its latent calls. Same behaviour. The scripts have no polling loops (event driven apart from the 30 s board watchdog that runs only during a refresh).
