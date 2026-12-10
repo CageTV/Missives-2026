@@ -1,4 +1,4 @@
-Missives 2026 0.4.0
+Missives 2026 0.4.1
 ===================
 
 An update layer for Missives (Nexus 17576) by IronDusk33. It adds native settings, fixes the quest scripts and fixes quest data, with a choice

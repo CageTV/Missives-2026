@@ -40,3 +40,6 @@ Scripts: the board refresh reads the quest list size once instead of on every pa
 
 ## 0.3.0 (2026-12-09)
 FOMOD with three editions: Fixes plugin (override), Merged Missives.esp (the original with the fixes merged in, same FormIDs, tools/build_esps.py), ESL edition (all 2,083 records renumbered: 2,048 into 0x800-0xFFF and the 35 overflow below 0x800, header 1.71, new game only; esl/remap.json is the record of the renumber). The DLL picks the id column by whether Missives.esp is light. Not tested in game: merged and ESL editions.
+
+## 0.4.1 (2026-12-10)
+Board unresponsive in Whiterun (and 4-5 clicks needed in Morthal on an earlier run). Log: the refresh took 74 s (12:22:30 to 12:23:44), 16 s in another run; the board stays locked until it ends and the 30 s watchdog left no trace. Activator script only: lock per quest list with a 0.5 s gap, 25 s cap on starting quests, traces for duration and watchdog. Deployed to E:/MO2_test/mods/Missives 2026 (old pex in build/backup_pex_030). TEST in Whiterun: walk into the trigger, then click the board during and after; the Papyrus log lines "Quests Updated in N s" and "watchdog unblocked" show what happened.

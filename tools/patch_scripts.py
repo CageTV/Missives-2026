@@ -142,6 +142,51 @@ t = rep(t, """		if(MissiveBoard)
 		endIf
 
 		Debug.Trace("Missives: Quests Updated")""", label="activator unreg")
+# 0.4.1: the board stayed locked for the whole refresh (74 s in one log). Lock it one quest list at a time, stop starting quests after 25 s,
+# and trace how long the refresh took and whether the watchdog ran, so the next log shows what happened.
+t = rep(t, """float LastUpdate = -100.0
+""", """float LastUpdate = -100.0
+float RefreshStart = 0.0
+""", label="activator refresh start var")
+t = rep(t, """Event OnUpdate()
+	; watchdog: the refresh did not finish within 30 s, never leave the board blocked
+""", """Event OnUpdate()
+	; watchdog: the refresh did not finish within 30 s, never leave the board blocked
+	Debug.Trace("Missives: watchdog unblocked the board after " + (Utility.GetCurrentRealTime() - RefreshStart) + " s")
+""", label="activator watchdog trace")
+t = rep(t, """		UpdateQuests(QuestChanceLow.GetValue(), QuestsLow)
+		UpdateQuests(QuestChanceMed.GetValue(), QuestsMed)
+		UpdateQuests(QuestChanceHigh.GetValue(), QuestsHigh)
+		UpdateQuests(QuestChanceVeryHigh.GetValue(), QuestsVeryHigh)
+""", """		RefreshStart = Utility.GetCurrentRealTime()
+		UpdateQuests(QuestChanceLow.GetValue(), QuestsLow)
+		BoardOpen()
+		UpdateQuests(QuestChanceMed.GetValue(), QuestsMed)
+		BoardOpen()
+		UpdateQuests(QuestChanceHigh.GetValue(), QuestsHigh)
+		BoardOpen()
+		UpdateQuests(QuestChanceVeryHigh.GetValue(), QuestsVeryHigh)
+""", label="activator per-list unblock")
+t = rep(t, """		Debug.Trace("Missives: Quests Updated")""", """		Debug.Trace("Missives: Quests Updated in " + (Utility.GetCurrentRealTime() - RefreshStart) + " s")""", label="activator duration trace")
+t = rep(t, """Function UpdateQuests(float QuestChance, FormList QuestList)""", """; a gap between the quest lists: the board answers a click here instead of staying locked until the whole refresh ends
+Function BoardOpen()
+	if(MissiveBoard)
+		MissiveBoard.BlockActivation(false)
+		Utility.Wait(0.5)
+		if(Utility.GetCurrentRealTime() - RefreshStart < 30.0)
+			MissiveBoard.BlockActivation(true)
+		endIf
+	endIf
+endFunction
+
+Function UpdateQuests(float QuestChance, FormList QuestList)""", label="activator board gap")
+t = rep(t, """	while(QuestIndex < QuestCount)
+		if(Utility.RandomInt() < QuestChance)""", """	while(QuestIndex < QuestCount)
+		if(Utility.GetCurrentRealTime() - RefreshStart > 25.0)
+			Debug.Trace("Missives: refresh stopped after 25 s at entry " + QuestIndex + " of " + QuestList + "; the rest waits for the next refresh")
+			return
+		endIf
+		if(Utility.RandomInt() < QuestChance)""", label="activator time cap")
 save("_M_ActivatorScript", t)
 
 # ---- Alias: gathering counter -----------------------------------------------------------------------------------------------

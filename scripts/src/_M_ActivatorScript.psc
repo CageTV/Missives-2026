@@ -16,6 +16,7 @@ GlobalVariable Property RefreshRate Auto
 ObjectReference Property MissiveBoard Auto
 
 float LastUpdate = -100.0
+float RefreshStart = 0.0
 
 Event OnLoad()
 	; a game saved or loaded during a refresh keeps the block: clear it
@@ -26,6 +27,7 @@ endEvent
 
 Event OnUpdate()
 	; watchdog: the refresh did not finish within 30 s, never leave the board blocked
+	Debug.Trace("Missives: watchdog unblocked the board after " + (Utility.GetCurrentRealTime() - RefreshStart) + " s")
 	if(MissiveBoard)
 		MissiveBoard.BlockActivation(false)
 	endIf
@@ -43,9 +45,13 @@ Event OnTriggerEnter(ObjectReference akActionRef)
 			Debug.Trace("Missives: the update trigger has no MissiveBoard property; the board cannot be blocked while it refreshes")
 		endIf
 
+		RefreshStart = Utility.GetCurrentRealTime()
 		UpdateQuests(QuestChanceLow.GetValue(), QuestsLow)
+		BoardOpen()
 		UpdateQuests(QuestChanceMed.GetValue(), QuestsMed)
+		BoardOpen()
 		UpdateQuests(QuestChanceHigh.GetValue(), QuestsHigh)
+		BoardOpen()
 		UpdateQuests(QuestChanceVeryHigh.GetValue(), QuestsVeryHigh)
 
 		UnregisterForUpdate()
@@ -53,9 +59,20 @@ Event OnTriggerEnter(ObjectReference akActionRef)
 			MissiveBoard.BlockActivation(false)
 		endIf
 
-		Debug.Trace("Missives: Quests Updated")
+		Debug.Trace("Missives: Quests Updated in " + (Utility.GetCurrentRealTime() - RefreshStart) + " s")
 	endIf
 endEvent
+
+; a gap between the quest lists: the board answers a click here instead of staying locked until the whole refresh ends
+Function BoardOpen()
+	if(MissiveBoard)
+		MissiveBoard.BlockActivation(false)
+		Utility.Wait(0.5)
+		if(Utility.GetCurrentRealTime() - RefreshStart < 30.0)
+			MissiveBoard.BlockActivation(true)
+		endIf
+	endIf
+endFunction
 
 Function UpdateQuests(float QuestChance, FormList QuestList)
 	int QuestIndex = 0
@@ -65,6 +82,10 @@ Function UpdateQuests(float QuestChance, FormList QuestList)
 	endIf
 	int QuestCount = QuestList.GetSize()
 	while(QuestIndex < QuestCount)
+		if(Utility.GetCurrentRealTime() - RefreshStart > 25.0)
+			Debug.Trace("Missives: refresh stopped after 25 s at entry " + QuestIndex + " of " + QuestList + "; the rest waits for the next refresh")
+			return
+		endIf
 		if(Utility.RandomInt() < QuestChance)
 			Quest MissiveQuest = QuestList.GetAt(QuestIndex) as Quest
 
