@@ -72,7 +72,7 @@ ESL_WARNING = ("WARNING: for a NEW GAME only, and only if you use no patch for M
 ESL_BAD = "".join(f'<fileDependency file="{escape(f)}" state="Active"/>' for f in (("Missives - Boards Redone.esp",) if True else ("MissivesExpansion.esp", "Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp")))
 
 BHP_DESC = ("The Missives patch of Bounty Hunter - Bounty Perks (Missile, Nexus 109031): the Missives kill quests pay bounty perks. ESL edition only: a light copy of 'Bounty Hunter - Missives Patch.esp' "
-            "under the same file name, pointing at the renumbered Missives.esp (it overwrites the original). With the Fixes / Merged edition the original keeps working. Pre-selected when the original is active.")
+            "under the same file name, pointing at the renumbered Missives.esp (it overwrites the original). With the Fixes / Merged edition the original keeps working. Needs Bounty Hunter - Bounty Perks (this plugin is its master) and is only offered when the original patch is active in your mod list.")
 
 MEX_DESC = ("Missives - Voice and Quest Expansion (JaySerpa and GiraPomba, Nexus 166094): 20 new missive types and more voice lines. ESL edition only: a light copy of MissivesExpansion.esp "
             "under the same file name, pointing at the renumbered Missives.esp (it overwrites the original). With the Fixes / Merged edition the original keeps working. Pre-selected when the original is active.")
@@ -94,7 +94,7 @@ MESH_DESC = ("The original board mesh of Missives draws 12 shapes plus 6 LOD sha
              "priority wins. Boards Redone does not replace this file, so it works together. The gain is small (a handful of draw calls while a board is on screen).")
 
 
-def plugin_xml(name, desc, flag, file, esl_only=False):
+def plugin_xml(name, desc, flag, file, esl_only=False, needs_original=False):
     notusable = ""
     if esl_only:
         notusable = ("<pattern><dependencies><flagDependency flag=\"edition\" value=\"fixes\"/></dependencies><type name=\"NotUsable\"/></pattern>"
@@ -102,7 +102,7 @@ def plugin_xml(name, desc, flag, file, esl_only=False):
     return f"""            <plugin name="{escape(name)}">
               <description>{escape(desc)}</description>
               <conditionFlags><flag name="{flag}">On</flag></conditionFlags>
-              <typeDescriptor><dependencyType><defaultType name="Optional"/><patterns>{notusable}<pattern><dependencies operator="And"><fileDependency file="{escape(file)}" state="Active"/></dependencies><type name="Recommended"/></pattern></patterns></dependencyType></typeDescriptor>
+              <typeDescriptor><dependencyType><defaultType name="{"NotUsable" if needs_original else "Optional"}"/><patterns>{notusable}<pattern><dependencies operator="And"><fileDependency file="{escape(file)}" state="Active"/></dependencies><type name="Recommended"/></pattern></patterns></dependencyType></typeDescriptor>
             </plugin>
 """
 
@@ -111,7 +111,7 @@ compat_step = f"""    <installStep name="Compatibility patches">
       <optionalFileGroups order="Explicit">
         <group name="Patches for add-ons of Missives (pre-selected when the original is in your mod list)" type="SelectAny">
           <plugins order="Explicit">
-{plugin_xml("Quest Edits for Unique Missive Boards (Missile)", QE_DESC, "qe", QE_N)}{plugin_xml("Missives are in Skyrim (lordmentat), ESL edition only", DELIV_DESC, "deliv", DELIV_N, True)}{plugin_xml("Deliveries + Quest Edits patch, ESL edition only", DQE_DESC, "dqe", DQE_N, True)}{plugin_xml("Voice and Quest Expansion (JaySerpa, GiraPomba), ESL edition only", MEX_DESC, "mex", MEX_N, True) if WITH_MEX else ""}{plugin_xml("Bounty Hunter - Bounty Perks Missives patch (Missile), ESL edition only", BHP_DESC, "bhp", BHP_N, True)}          </plugins>
+{plugin_xml("Quest Edits for Unique Missive Boards (Missile)", QE_DESC, "qe", QE_N)}{plugin_xml("Missives are in Skyrim (lordmentat), ESL edition only", DELIV_DESC, "deliv", DELIV_N, True)}{plugin_xml("Deliveries + Quest Edits patch, ESL edition only", DQE_DESC, "dqe", DQE_N, True)}{plugin_xml("Voice and Quest Expansion (JaySerpa, GiraPomba), ESL edition only", MEX_DESC, "mex", MEX_N, True) if WITH_MEX else ""}{plugin_xml("Bounty Hunter - Bounty Perks Missives patch (Missile), ESL edition only", BHP_DESC, "bhp", BHP_N, True, True)}          </plugins>
         </group>
       </optionalFileGroups>
     </installStep>
