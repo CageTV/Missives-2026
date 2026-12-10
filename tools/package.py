@@ -29,6 +29,7 @@ def put(src, dst):
 
 
 put(DLL, "core/SKSE/Plugins/Missives2026.dll")
+put("E:/WorkSpace/Missives-2026/assets/logo.png", "core/Interface/Missives2026/logo.png")
 comp = os.path.join(HERE, "scripts", "compiled")
 for f in sorted(os.listdir(comp)):
     if f.lower().endswith(".pex"):

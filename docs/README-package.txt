@@ -1,4 +1,4 @@
-Missives 2026 0.4.3
+Missives 2026 0.5.0
 ===================
 
 An update layer for Missives (Nexus 17576) by IronDusk33. It adds native settings, fixes the quest scripts and fixes quest data, with a choice
@@ -6,7 +6,7 @@ of three plugin editions (see INSTALL), patches for add-ons of Missives and an o
 
 WHAT IT DOES
 ------------
-1. Settings in the SKSE Menu Framework (pages Quests, Rewards, About), instead of the SkyUI MCM.
+1. Settings in the SKSE Menu Framework (pages Quests, Rewards, About, with the Missives logo), instead of the SkyUI MCM.
    Every value of the old MCM is there with its original range, step, default and help text (hover a slider).
    Settings are saved to Data/SKSE/Plugins/Missives.ini and written back into the game on every new game and every load, so the
    separate "Missives - Settings Loader" mod is no longer needed. On the first run it keeps what your save already holds, or imports the
@@ -20,8 +20,10 @@ WHAT IT DOES
      afterwards (at most 60 seconds), only if it still exists.
    - Gathering quests: a player already carrying exactly the required amount was not told to hand them in (> instead of >=).
    - Board refresh: an empty entry in a quest list (a patch removed from a running game) no longer aborts the whole refresh.
-   - The board stayed blocked after a save/load during a refresh ("clicking the board does nothing", fixed only by disable/enable): the block is now
-     cleared when the board area loads and by a 30 second watchdog.
+   - "Clicking the board does nothing / takes several clicks": the original locked the board while its quest list refreshed (15 to 75 seconds with
+     add-on quests) and a save/load during a refresh left it locked for good. The board is no longer locked, a stale lock is cleared on load, and the
+     refresh now starts when the board's area loads, while you are still on the way, so the board is already filled when you arrive (a refresh stops
+     starting quests after 25 seconds; the rest waits for the next one).
    - Missives 2026 - Fixes.esp (ESL-flagged, overrides only, needs Missives.esp): the hunt quests (vampire, thief, fugitive) never had
      the Quest Completed / Quest Failed flag on their final stages, so finished or failed hunts stayed in the journal (the vampire hunt
      on both stages). All 27 now set them, like every other quest type already did. Nurelion (White Phial) can no longer be picked

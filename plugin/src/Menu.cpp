@@ -13,6 +13,24 @@ namespace Menu
 
 		std::atomic<bool> g_registered{ false };
 
+		// The logo (Data/Interface/Missives2026/logo.png, 1182 x 492). The texture loads on the first frames the page is drawn; a missing file just shows nothing.
+		void Logo()
+		{
+			static ImTextureID tex = nullptr;
+			static int         tries = 0;
+			if (!tex && tries < 120) {
+				++tries;
+				tex = SKSEMenuFramework::LoadTexture("Data\\Interface\\Missives2026\\logo.png");
+				if (tex || tries == 120) {
+					SKSE::log::info("logo texture {}", tex ? "loaded" : "NOT loaded (Data\\Interface\\Missives2026\\logo.png)");
+				}
+			}
+			if (tex) {
+				Image(tex, ImVec2(300.0f, 300.0f * 492.0f / 1182.0f));
+				Spacing();
+			}
+		}
+
 		// One slider per setting of the given page; rows of the same group sit under a heading. The slider shows and edits the global's value directly.
 		void Rows(bool a_questsPage)
 		{
@@ -44,6 +62,7 @@ namespace Menu
 
 		void __stdcall RenderQuests()
 		{
+			Logo();
 			Text("Quest boards");
 			TextWrapped("How often the boards change and how likely each difficulty is to appear on them. Hover a slider for details. "
 						"Changes apply at once and are saved to Data/SKSE/Plugins/Missives.ini; they are loaded again on every new game and every load.");
@@ -53,6 +72,7 @@ namespace Menu
 
 		void __stdcall RenderRewards()
 		{
+			Logo();
 			Text("Rewards (Septims)");
 			TextWrapped("Gold paid for each kind of missive. Hover a slider for what it is paid for and its default.");
 			Separator();
@@ -61,6 +81,7 @@ namespace Menu
 
 		void __stdcall RenderAbout()
 		{
+			Logo();
 			Text("Missives 2026");
 			TextWrapped("Native settings for Missives by IronDusk33. This replaces the SkyUI MCM and the Missives - Settings Loader mod: values are kept in "
 						"Data/SKSE/Plugins/Missives.ini and written back into the game every time a game starts or loads.");

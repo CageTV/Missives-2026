@@ -1,0 +1,73 @@
+[center][size=6][b][color=#e8c872]Missives 2026[/color][/b][/size]
+[size=3][color=#9fb8d6]An update layer for Missives by IronDusk33 (SE / AE 1.7.x and 1.6.x)[/color][/size][/center]
+
+[color=#e8c872][b]Native settings in the SKSE Menu Framework, the quest bugs from the reports fixed, a light (ESL) edition, and patches for the add-ons.[/b][/color]
+Install it over the original Missives 2.03. The original is required: this mod adds to it, nothing of its quests or assets is included.
+
+[size=4][b][color=#7fd6a5]What you get[/color][/b][/size]
+[list]
+[*][color=#7fd6a5][b]Settings menu[/b][/color]: every option of the old SkyUI MCM, same ranges and defaults, now in the SKSE Menu Framework (section "Missives", pages Quests / Rewards / About). Changes apply at once and are saved to a plain ini that is re-applied on every load.
+[*][color=#7fd6a5][b]Bug fixes[/b][/color] for stuck quests and a board that will not open (list below).
+[*][color=#7fd6a5][b]Three editions of Missives.esp[/b][/color]: Fixes plugin, Merged, or ESL (light).
+[*][color=#7fd6a5][b]Auto-detected patches[/b][/color] for Quest Edits and Missives are in Skyrim.
+[*][color=#7fd6a5][b]Optional board mesh[/b][/color] with fewer draw calls.
+[/list]
+
+[size=4][b][color=#f2a65a]Fixes (from the bug reports, kept short)[/color][/b][/size]
+[list]
+[*][color=#f2a65a]"Clicking the board does nothing / takes several clicks"[/color]: the original locked the board while its quests refreshed (15 to 75 seconds with add-on quests) and a save during that left it locked for good. The board is no longer locked, and it now refreshes when you come into range, so it is already full when you arrive.
+[*][color=#f2a65a]Vampire hunt will not complete[/color]: the reward is paid when the vampire dies (the Hall of the Vigilant is destroyed by Dawnguard).
+[*][color=#f2a65a]Hunt quests (vampire, thief, fugitive) stay in the journal[/color]: the final stages lacked the Quest Completed / Failed flags (27 quests fixed). Stuck "Track down" entries are cleaned up.
+[*][color=#f2a65a]Quests that never stop[/color]: the clean-up step failed on empty aliases; fixed across courier, gather, bounty, retrieve and hunt quests.
+[*][color=#f2a65a]Hunt targets[/color] no longer hold the quest open waiting for a cell to unload.
+[*][color=#f2a65a]Gathering[/color]: carrying exactly the needed amount now counts.
+[*][color=#f2a65a]Board refresh[/color] no longer aborts when an add-on quest is removed from a running save.
+[*][color=#f2a65a]Nurelion[/color] can no longer be a delivery target after his quest.
+[*]Many unguarded calls on empty aliases were guarded; the Papyrus log now says "Missives: ..." when something is broken.
+[/list]
+[color=#c9c9c9]Not fixable here (they live in Missives.esp or other mods): missing or destroyed hunt locations, missing map markers, hostile or hidden targets, and conflicts with other quest mods. Quests already stuck in a save are not repaired; new ones clean up properly.[/color]
+
+[size=4][b][color=#6fb3ff]Install[/color][/b][/size]
+Requirements: [b]Missives 2.03[/b], SKSE, Address Library, [b]SKSE Menu Framework[/b]. Use a mod manager; the installer asks for an edition.
+[list=1]
+[*][b]Fixes plugin (recommended)[/b]: keeps the original Missives.esp and adds a small override plugin below it.
+[*][b]Merged[/b]: the original with the fixes merged in. Same FormIDs, same file name, so saves and every patch keep working, one plugin fewer.
+[*][b]ESL (light)[/b]: the same, renumbered into the light range to free a plugin slot.
+[/list]
+
+[size=4][b][color=#ff6f6f]ESL edition: limits, please read[/color][/b][/size]
+[list]
+[*][color=#ff6f6f][b]New game only.[/b][/color] All 2,083 records were renumbered, so an existing save will not match.
+[*][color=#ff6f6f][b]Any plugin that has Missives.esp as a master will point at the wrong records[/b][/color] and needs its own light version made. I am not making those. I only provide the ones listed below, and I have no plans for more. That includes [b]Missives - Worldspace Additions[/b] (not touched; if you want it for the ESL edition, you can make the light version yourself), the Missives patches of Headhunter and Bounty Hunter, and Boards Redone (use the Fixes or Merged edition with it).
+[*]Provided as light copies (the installer detects the originals and overwrites them with the same file names): [b]Missives - Quest Edits for Unique Missive Boards[/b] and [b]Missives are in Skyrim[/b] with its patch.
+[*]The ESL edition has had far less testing than the Fixes edition. Report problems with the Missives.log attached.
+[/list]
+[color=#7fd6a5]Fixes and Merged editions: everything that worked before still works, including Worldspace Additions and the other patches.[/color]
+
+[size=4][b][color=#c792ea]You no longer need[/color][/b][/size]
+[list]
+[*][b]Missives - Settings Loader[/b]: replaced by the DLL (it reads the loader's ini on first run). Disable it; it ships a script that would clash.
+[*]The SkyUI MCM entry of Missives: replaced by the menu above.
+[/list]
+Not replaced, keep them if you use them: Quest Edits (this mod patches around it), Missives are in Skyrim, Worldspace Additions, Notes Retexture, Voice and Quest Expansion, Boards Redone, Witcher Board HD.
+
+[size=4][b][color=#e8c872]Add-ons[/color][/b][/size]
+[list]
+[*][b]Quest Edits for Unique Missive Boards[/b] edits the same 27 hunt quests as this fix. The installer adds a compatibility plugin so neither undoes the other (keep it below Quest Edits).
+[*][b]The Notice Board SE[/b] needs nothing, it is independent of Missives.
+[*][b]Headhunter - Bounties Redone[/b] and [b]Bounty Hunter - Bounty Perks[/b]: unchanged, they work with the Fixes and Merged editions as before.
+[/list]
+
+[size=4][b][color=#6fb3ff]Optional: board mesh with fewer draw calls[/color][/b][/size]
+Merges the nine paper notes with identical textures into four shapes: 5 fewer shapes per board in view. Same look, same collision, retextures keep working. Do not combine it with another mod that replaces MissiveBoard.nif (Witcher Board HD): the higher priority wins. A small gain; not tested in game yet.
+
+[size=4][b][color=#9fb8d6]Uninstall[/color][/b][/size]
+Remove the mod; Missives goes back to the SkyUI MCM. Your values stay in the save.
+
+[size=4][b][color=#9fb8d6]Credits and licence[/color][/b][/size]
+[list]
+[*][b]IronDusk33[/b]: Missives (GPL v3). The patched scripts and the optional mesh are modified copies of theirs.
+[*][b]Missile[/b]: Quest Edits for Unique Missive Boards and its patch. [b]lordmentat[/b]: Missives are in Skyrim (the light copy is modelled on lordmentat's plugin, full credit and thanks).
+[*]alandtse: CommonLibSSE-NG. SKSE Menu Framework by its authors.
+[*]Released under the GNU GPL v3 or later. Source: [url=https://github.com/CageTV/Missives-2026]github.com/CageTV/Missives-2026[/url]
+[/list]
