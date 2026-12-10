@@ -1,5 +1,7 @@
 #include "PCH.h"
 #include "Settings.h"
+
+#include <fstream>
 #include "Table.h"
 
 namespace Settings
@@ -188,6 +190,44 @@ namespace Settings
 	namespace
 	{
 		std::vector<std::string> g_conflicts;
+
+		// Reads the master list straight from the plugin's TES4 header (the in-memory layout of TESFile differs between runtimes).
+		bool ListsMaster(std::string_view a_plugin, std::string_view a_master)
+		{
+			std::ifstream in(std::filesystem::path("Data") / std::string(a_plugin), std::ios::binary);
+			if (!in) {
+				return false;
+			}
+			char hdr[24];
+			if (!in.read(hdr, 24) || std::memcmp(hdr, "TES4", 4) != 0) {
+				return false;
+			}
+			std::uint32_t size = 0;
+			std::memcpy(&size, hdr + 4, 4);
+			if (size == 0 || size > (1u << 20)) {
+				return false;
+			}
+			std::string data(size, '\0');
+			if (!in.read(data.data(), size)) {
+				return false;
+			}
+			for (std::size_t i = 0; i + 6 <= data.size();) {
+				std::uint16_t len = 0;
+				std::memcpy(&len, data.data() + i + 4, 2);
+				if (data.compare(i, 4, "MAST") == 0 && i + 6 + len <= data.size()) {
+					std::string_view name(data.data() + i + 6, len);
+					while (!name.empty() && name.back() == '\0') {
+						name.remove_suffix(1);
+					}
+					if (name.size() == a_master.size() &&
+						std::equal(name.begin(), name.end(), a_master.begin(), [](char a, char b) { return std::tolower(static_cast<unsigned char>(a)) == std::tolower(static_cast<unsigned char>(b)); })) {
+						return true;
+					}
+				}
+				i += 6 + len;
+			}
+			return false;
+		}
 	}
 
 	const std::vector<std::string>& Conflicts()
@@ -221,14 +261,12 @@ namespace Settings
 				if (!f || f == mf || f->IsLight()) {
 					continue;
 				}
-				for (std::uint32_t m = 0; m < f->masterCount; ++m) {
-					if (f->masterPtrs && f->masterPtrs[m] == mf) {
-						g_conflicts.emplace_back(f->GetFilename());
-						SKSE::log::warn("{} is not a light plugin but has the light {} as a master: it uses the original FormIDs and points at the wrong records. Disable it or use a light version.", f->GetFilename(), kPlugin);
-						break;
-					}
+				if (ListsMaster(f->GetFilename(), kPlugin)) {
+					g_conflicts.emplace_back(f->GetFilename());
+					SKSE::log::warn("{} is not a light plugin but has the light {} as a master: it uses the original FormIDs and points at the wrong records. Disable it or use a light version.", f->GetFilename(), kPlugin);
 				}
 			}
+			SKSE::log::info("{} is light; {} regular plugin(s) with it as a master", kPlugin, g_conflicts.size());
 		}
 		SKSE::log::info("Missives.esp found; {} of {} settings resolved", kRowCount - missing, kRowCount);
 		g_status = std::format("{} of {} settings found", kRowCount - missing, kRowCount);
