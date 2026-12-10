@@ -59,10 +59,14 @@ FIXES_DESC = ("Keeps your original Missives.esp and adds Missives 2026 - Fixes.e
 MERGED_DESC = ("The original Missives.esp with the fixes merged into it: one plugin instead of two, the same FormIDs and the same file name, so your existing saves, "
                "Missives - Worldspace Additions and every patch still work. Install this mod above the original Missives in your mod manager so that this Missives.esp wins.")
 ESL_WARNING = ("WARNING: for a NEW GAME only, and only if you use no patch for Missives. This Missives.esp is light (ESL): it takes no load order slot. "
-               "Every record is renumbered, so an existing save that has Missives in it will break, and Missives - Worldspace Additions and any other plugin that "
-               "lists Missives.esp as a master will point at the wrong records (they need their own light versions). Needs Skyrim SE/AE 1.6.1130 or newer "
+               "Every record is renumbered, so an existing save that has Missives in it will break, and any other plugin that lists Missives.esp as a master "
+               "will point at the WRONG records and leave the boards empty (they need their own light versions, which are not provided): Missives - Worldspace Additions, "
+               "Missives - Voice and Quest Expansion (MissivesExpansion.esp), Missives - Boards Redone, Bounty Hunter - Missives Patch, Headhunter's Missives patch. "
+               "DISABLE those plugins first (this page marks the edition as not usable when it finds one active). Needs Skyrim SE/AE 1.6.1130 or newer "
                "(not Skyrim VR). Install this mod above the original Missives in your mod manager so that this Missives.esp wins.")
 
+
+ESL_BAD = "".join(f'<fileDependency file="{escape(f)}" state="Active"/>' for f in ("MissivesExpansion.esp", "Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp"))
 
 QE_DESC = ("Missives - Quest Edits for Unique Missive Boards (Missile, Nexus 112095) edits the board condition of every Missives quest so that replaced "
            "boards (Boards Redone, Witcher boards, Unique Missive Boards) keep working. It edits the same 27 hunt quests as this mod's fixes, so whichever "
@@ -166,7 +170,7 @@ config = f"""<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:n
               <conditionFlags><flag name="edition">esl</flag></conditionFlags>
               <description>{escape(ESL_WARNING)}</description>
               <files><file source="esl\\Missives.esp" destination="Missives.esp"/></files>
-              <typeDescriptor><type name="Optional"/></typeDescriptor>
+              <typeDescriptor><dependencyType><defaultType name="Optional"/><patterns><pattern><dependencies operator="Or">{ESL_BAD}</dependencies><type name="NotUsable"/></pattern></patterns></dependencyType></typeDescriptor>
             </plugin>
           </plugins>
         </group>

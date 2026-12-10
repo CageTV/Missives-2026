@@ -1,4 +1,4 @@
-Missives 2026 0.5.0
+Missives 2026 0.5.1
 ===================
 
 An update layer for Missives (Nexus 17576) by IronDusk33. It adds native settings, fixes the quest scripts and fixes quest data, with a choice
@@ -37,8 +37,9 @@ Requires Missives 2.03, SKSE, Address Library and SKSE Menu Framework. Built for
 Install with a mod manager (the installer asks which edition you want):
   Fixes plugin (recommended): keeps the original Missives.esp and adds "Missives 2026 - Fixes.esp" below it (and below any Missives patch).
   Merged Missives.esp: the original with the fixes merged in. Same FormIDs, same file name, so saves and every patch keep working; one plugin less.
-  ESL edition: the same, renumbered into the light range. NEW GAME ONLY, and not with Missives - Worldspace Additions or any other plugin that
-  has Missives.esp as a master (they would point at the wrong records and need their own light versions). Needs SE/AE 1.6.1130 or newer.
+  ESL edition: the same, renumbered into the light range. NEW GAME ONLY, and not with any other plugin that has Missives.esp as a master: they point
+  at the wrong records and the boards stay EMPTY. Disable them first: Missives - Worldspace Additions, Missives - Voice and Quest Expansion
+  (MissivesExpansion.esp), Missives - Boards Redone, Bounty Hunter - Missives Patch, Headhunter's Missives patch. Needs SE/AE 1.6.1130 or newer.
 For the merged and ESL editions install this mod above the original Missives in your mod manager so that its Missives.esp wins.
 Then DISABLE "Missives - Settings Loader" (this replaces it; it also ships a _M_MCM script that would clash).
 Start the game, open the SKSE Menu Framework, section "Missives".
