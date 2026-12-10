@@ -48,7 +48,7 @@ DQE_N = "Missives - Deliveries in Skyrim - Quest Edits for Unique Missive Boards
 COMPAT_N = "Missives 2026 - Quest Edits Compat.esp"
 put(os.path.join(CP, "ids", COMPAT_N), "compat/ids/" + COMPAT_N)
 MEX_N = "MissivesExpansion.esp"
-WITH_MEX = "--with-mex" in sys.argv  # light copy of Voice and Quest Expansion (JaySerpa, GiraPomba): permission not confirmed, test builds only
+WITH_MEX = True  # light copy of Voice and Quest Expansion (JaySerpa, GiraPomba allow patches, confirmed 2026-12-10)
 for n in (QE_N, DELIV_N, DQE_N) + ((MEX_N,) if WITH_MEX else ()):
     put(os.path.join(CP, "esl", n), "compat/esl/" + n)
 put(os.path.join(HERE, "build", "mesh", "MissiveBoard.nif"), "mesh/MissiveBoard.nif")
@@ -68,7 +68,7 @@ ESL_WARNING = ("WARNING: for a NEW GAME only, and only if you use no patch for M
                "(not Skyrim VR). Install this mod above the original Missives in your mod manager so that this Missives.esp wins.")
 
 
-ESL_BAD = "".join(f'<fileDependency file="{escape(f)}" state="Active"/>' for f in (("Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp") if "--with-mex" in sys.argv else ("MissivesExpansion.esp", "Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp")))
+ESL_BAD = "".join(f'<fileDependency file="{escape(f)}" state="Active"/>' for f in (("Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp") if True else ("MissivesExpansion.esp", "Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp")))
 
 MEX_DESC = ("Missives - Voice and Quest Expansion (JaySerpa and GiraPomba, Nexus 166094): 20 new missive types and more voice lines. ESL edition only: a light copy of MissivesExpansion.esp "
             "under the same file name, pointing at the renumbered Missives.esp (it overwrites the original). With the Fixes / Merged edition the original keeps working. Pre-selected when the original is active.")

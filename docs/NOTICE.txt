@@ -19,4 +19,5 @@ The optional board mesh (mesh/MissiveBoard.nif) is a modified copy of Missives' 
 
 Missives 2026 - Quest Edits Compat.esp and the light copies in compat/esl contain the records of "Missives - Quest Edits for Unique Missive Boards" and its
 patch by Missile (https://www.nexusmods.com/skyrimspecialedition/mods/112095), of "Missives are in Skyrim" by lordmentat
-(https://www.nexusmods.com/skyrimspecialedition/mods/82753), renumbered for the light Missives.esp; the Quest Edits copy also carries this mod's stage flags.
+(https://www.nexusmods.com/skyrimspecialedition/mods/82753) and of "Missives - Voice and Quest Expansion" by JaySerpa and GiraPomba
+(https://www.nexusmods.com/skyrimspecialedition/mods/166094; they allow patches), renumbered for the light Missives.esp; the Quest Edits copy also carries this mod's stage flags.

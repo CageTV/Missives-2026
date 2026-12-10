@@ -38,8 +38,7 @@ Install with a mod manager (the installer asks which edition you want):
   Fixes plugin (recommended): keeps the original Missives.esp and adds "Missives 2026 - Fixes.esp" below it (and below any Missives patch).
   Merged Missives.esp: the original with the fixes merged in. Same FormIDs, same file name, so saves and every patch keep working; one plugin less.
   ESL edition: the same, renumbered into the light range. NEW GAME ONLY, and not with any other plugin that has Missives.esp as a master: they point
-  at the wrong records and the boards stay EMPTY. Disable them first: Missives - Worldspace Additions, Missives - Voice and Quest Expansion
-  (MissivesExpansion.esp), Missives - Boards Redone, Bounty Hunter - Missives Patch, Headhunter's Missives patch. Needs SE/AE 1.6.1130 or newer.
+  at the wrong records and the boards stay EMPTY. Disable them first: Missives - Worldspace Additions, Missives - Boards Redone, Bounty Hunter - Missives Patch, Headhunter's Missives patch. Needs SE/AE 1.6.1130 or newer.
 For the merged and ESL editions install this mod above the original Missives in your mod manager so that its Missives.esp wins.
 Then DISABLE "Missives - Settings Loader" (this replaces it; it also ships a _M_MCM script that would clash).
 Start the game, open the SKSE Menu Framework, section "Missives".
@@ -55,6 +54,7 @@ The installer looks at your mod list and pre-selects what applies.
     ESL edition: a light copy of Quest Edits with the same file name (it overwrites the original) that already includes our changes.
   ESL edition only: light copies (same file names, they overwrite the originals) of "Missives are in Skyrim" (lordmentat; modelled on lordmentat's plugin,
     credit to lordmentat) and of the patch that joins it with Quest Edits.
+  ESL edition only: a light copy of Missives - Voice and Quest Expansion (JaySerpa, GiraPomba), same file name (MissivesExpansion.esp), overwrites the original.
   Not included: Missives - Worldspace Additions (not touched; with the ESL edition anyone who wants it has to make a light version themselves) and a
     light copy of Boards Redone (use the Fixes or Merged edition with it). Headhunter - Bounties Redone, its Missives patch, Bounty Hunter and
     The Notice Board SE are not changed: with the Fixes / Merged edition they work as before; with the ESL edition the plugins that have Missives.esp
@@ -74,5 +74,5 @@ Remove the mod. Missives goes back to the SkyUI MCM; your values stay in the sav
 CREDITS AND LICENCE
 -------------------
 Missives is by IronDusk33. The patched scripts and the optional board mesh are modified copies of the originals; all quests, records and assets are theirs.
-Quest Edits for Unique Missive Boards and its patch: Missile. Missives are in Skyrim: lordmentat. Light copies of those plugins are renumbered with the original data unchanged.
+Quest Edits for Unique Missive Boards and its patch: Missile. Missives are in Skyrim: lordmentat. Voice and Quest Expansion: JaySerpa and GiraPomba. Light copies of those plugins are renumbered with the original data unchanged.
 The DLL is released under the GNU General Public License v3 or later (see LICENSE.txt and NOTICE.txt). Source: see NOTICE.txt.
