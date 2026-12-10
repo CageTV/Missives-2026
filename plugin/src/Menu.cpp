@@ -60,9 +60,25 @@ namespace Menu
 			}
 		}
 
+		// Shown on every page: a plugin that cannot work with the light Missives.esp is the usual reason for an empty board.
+		void Conflicts()
+		{
+			const auto& c = Settings::Conflicts();
+			if (c.empty()) {
+				return;
+			}
+			TextColored(ImVec4(1.0f, 0.35f, 0.3f, 1.0f), "These plugins cannot work with the light (ESL) Missives.esp and leave the boards empty:");
+			for (const auto& n : c) {
+				TextColored(ImVec4(1.0f, 0.6f, 0.3f, 1.0f), "  %s", n.c_str());
+			}
+			TextWrapped("Disable them, or use the Fixes / Merged edition instead of the ESL edition.");
+			Separator();
+		}
+
 		void __stdcall RenderQuests()
 		{
 			Logo();
+			Conflicts();
 			Text("Quest boards");
 			TextWrapped("How often the boards change and how likely each difficulty is to appear on them. Hover a slider for details. "
 						"Changes apply at once and are saved to Data/SKSE/Plugins/Missives.ini; they are loaded again on every new game and every load.");
@@ -73,6 +89,7 @@ namespace Menu
 		void __stdcall RenderRewards()
 		{
 			Logo();
+			Conflicts();
 			Text("Rewards (Septims)");
 			TextWrapped("Gold paid for each kind of missive. Hover a slider for what it is paid for and its default.");
 			Separator();
@@ -82,6 +99,7 @@ namespace Menu
 		void __stdcall RenderAbout()
 		{
 			Logo();
+			Conflicts();
 			Text("Missives 2026");
 			TextWrapped("Native settings for Missives by IronDusk33. This replaces the SkyUI MCM and the Missives - Settings Loader mod: values are kept in "
 						"Data/SKSE/Plugins/Missives.ini and written back into the game every time a game starts or loads.");

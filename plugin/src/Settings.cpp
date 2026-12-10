@@ -185,6 +185,16 @@ namespace Settings
 		}
 	}
 
+	namespace
+	{
+		std::vector<std::string> g_conflicts;
+	}
+
+	const std::vector<std::string>& Conflicts()
+	{
+		return g_conflicts;
+	}
+
 	void Init()
 	{
 		auto* dh = RE::TESDataHandler::GetSingleton();
@@ -201,6 +211,23 @@ namespace Settings
 			if (!g_globals[i]) {
 				++missing;
 				SKSE::log::warn("Global {} ({:06X}) not found in {}: that setting is skipped", kRows[i].edid, kRows[i].localId, kPlugin);
+			}
+		}
+		// The light (ESL) Missives.esp has every record renumbered. A regular plugin that lists Missives.esp as a master still uses the ORIGINAL ids, which the
+		// light Missives.esp does not have: it points at the wrong records and leaves the boards empty. Name those plugins here, in the log and on the About page.
+		auto* mf = dh->LookupModByName(kPlugin);
+		if (mf && mf->IsLight()) {
+			for (auto* f : dh->files) {
+				if (!f || f == mf || f->IsLight()) {
+					continue;
+				}
+				for (std::uint32_t m = 0; m < f->masterCount; ++m) {
+					if (f->masterPtrs && f->masterPtrs[m] == mf) {
+						g_conflicts.emplace_back(f->GetFilename());
+						SKSE::log::warn("{} is not a light plugin but has the light {} as a master: it uses the original FormIDs and points at the wrong records. Disable it or use a light version.", f->GetFilename(), kPlugin);
+						break;
+					}
+				}
 			}
 		}
 		SKSE::log::info("Missives.esp found; {} of {} settings resolved", kRowCount - missing, kRowCount);

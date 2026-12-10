@@ -1,4 +1,4 @@
-Missives 2026 0.5.2
+Missives 2026 0.5.3
 ===================
 
 An update layer for Missives (Nexus 17576) by IronDusk33. It adds native settings, fixes the quest scripts and fixes quest data, with a choice
@@ -11,6 +11,7 @@ WHAT IT DOES
    Settings are saved to Data/SKSE/Plugins/Missives.ini and written back into the game on every new game and every load, so the
    separate "Missives - Settings Loader" mod is no longer needed. On the first run it keeps what your save already holds, or imports the
    file the Settings Loader wrote (Data/MCM/Settings/Missives.ini).
+   With the ESL edition the menu (every page) and the log name any regular plugin that has the light Missives.esp as a master: those point at the wrong records and leave the boards empty.
 2. Log file for problem reports: Documents/My Games/Skyrim Special Edition/SKSE/Missives.log (settings found, applied, changed).
    The fixed scripts also write "Missives: ..." lines to the Papyrus log when they meet something broken.
 3. Script fixes (the quest stage fragments of the original could stop half way and leave the quest stuck in the journal):

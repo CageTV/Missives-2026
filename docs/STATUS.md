@@ -56,3 +56,6 @@ First ESL run (wild list): the board was empty. Papyrus log: hundreds of "Proper
 
 ## 0.5.2 (2026-12-10)
 0.5.1 marked the ESL edition NotUsable when the three plugins were active; MO2 then refuses to select it. Now CouldBeUsable (warning only). Light copy of MissivesExpansion.esp (Voice and Quest Expansion, JaySerpa + GiraPomba, Nexus 166094) built by build_compat.py, verified (79 overrides, no missing ids, light, header 1.71); it is in the TEST package only (package.py --with-mex, release/Missives 2026 0.5.2-mextest.zip) and in E:/MO2_test/mods/Missives 2026: authors' permission NOT confirmed, do not publish. TEST: ESL edition, new game, disable Boards Redone + Bounty Hunter Missives patch, Missives 2026 above Voice and Quest Expansion in priority.
+
+## 0.5.3 (2026-12-10)
+ESL run 2: board still empty. Papyrus log: 126 "not the right type" errors (ids like FE0970C8): Boards Redone and Bounty Hunter - Missives Patch were still active (plugins.txt). The Fixes/Merged edition is fine. DLL now lists non-light plugins with the light Missives.esp as master (log + menu). NOT tested in game. Retest ESL with those two disabled.

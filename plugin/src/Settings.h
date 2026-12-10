@@ -21,4 +21,5 @@ namespace Settings
 	std::size_t FoundCount();
 	std::string Status();                      // one line: what happened at the last game start
 	std::string IniPath();
+	const std::vector<std::string>& Conflicts();  // regular plugins that have the LIGHT Missives.esp as a master (they point at the wrong records)
 }
