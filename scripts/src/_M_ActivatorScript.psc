@@ -24,6 +24,17 @@ Event OnLoad()
 	if(MissiveBoard)
 		MissiveBoard.BlockActivation(false)
 	endIf
+	; the board's cell just loaded and the player is still on the way: refresh now, so the board is already filled when they arrive
+	Debug.Trace("Missives: board trigger loaded (OnLoad)")
+	Utility.Wait(3.0)
+	DoRefresh()
+endEvent
+
+Event OnCellAttach()
+	; same as OnLoad, for a trigger volume that has no 3D of its own
+	Debug.Trace("Missives: board cell attached (OnCellAttach)")
+	Utility.Wait(3.0)
+	DoRefresh()
 endEvent
 
 Event OnUpdate()
@@ -35,7 +46,13 @@ Event OnUpdate()
 endEvent
 
 Event OnTriggerEnter(ObjectReference akActionRef)
-	if(akActionRef == Game.GetPlayer() && GameDaysPassed.GetValue() > LastUpdate + RefreshRate.GetValue())
+	if(akActionRef == Game.GetPlayer())
+		DoRefresh()
+	endIf
+endEvent
+
+Function DoRefresh()
+	if(GameDaysPassed.GetValue() > LastUpdate + RefreshRate.GetValue())
 		Debug.Trace("Missives: Update Trigger Triggered")
 		LastUpdate = GameDaysPassed.GetValue()
 		
@@ -62,7 +79,7 @@ Event OnTriggerEnter(ObjectReference akActionRef)
 
 		Debug.Trace("Missives: Quests Updated in " + (Utility.GetCurrentRealTime() - RefreshStart) + " s")
 	endIf
-endEvent
+endFunction
 
 ; a gap between the quest lists: the board answers a click here instead of staying locked until the whole refresh ends
 Function BoardOpen()

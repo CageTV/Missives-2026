@@ -209,6 +209,48 @@ t = rep(t, """		if(MissiveBoard)
 t = rep(t, """Function BoardOpen()
 	if(MissiveBoard)""", """Function BoardOpen()
 	if(MissiveBoard && BlockWhileRefreshing)""", label="activator gap flag")
+# 0.4.3: start the refresh when the board's cell loads (the player is still far away) instead of when the player walks into the trigger next to the board.
+# The trigger stays as the fallback; LastUpdate is set at the start, so only one of them runs per refresh period.
+t = rep(t, """Event OnTriggerEnter(ObjectReference akActionRef)
+	if(akActionRef == Game.GetPlayer() && GameDaysPassed.GetValue() > LastUpdate + RefreshRate.GetValue())
+""", """Event OnTriggerEnter(ObjectReference akActionRef)
+	if(akActionRef == Game.GetPlayer())
+		DoRefresh()
+	endIf
+endEvent
+
+Function DoRefresh()
+	if(GameDaysPassed.GetValue() > LastUpdate + RefreshRate.GetValue())
+""", label="activator refactor head")
+t = rep(t, """-RefreshStart) + " s")
+	endIf
+endEvent
+""".replace("-RefreshStart","- RefreshStart"), """- RefreshStart) + " s")
+	endIf
+endFunction
+""", label="activator refactor tail")
+t = rep(t, """Event OnLoad()
+	; a game saved or loaded during a refresh keeps the block: clear it
+	if(MissiveBoard)
+		MissiveBoard.BlockActivation(false)
+	endIf
+endEvent""", """Event OnLoad()
+	; a game saved or loaded during a refresh keeps the block: clear it
+	if(MissiveBoard)
+		MissiveBoard.BlockActivation(false)
+	endIf
+	; the board's cell just loaded and the player is still on the way: refresh now, so the board is already filled when they arrive
+	Debug.Trace("Missives: board trigger loaded (OnLoad)")
+	Utility.Wait(3.0)
+	DoRefresh()
+endEvent
+
+Event OnCellAttach()
+	; same as OnLoad, for a trigger volume that has no 3D of its own
+	Debug.Trace("Missives: board cell attached (OnCellAttach)")
+	Utility.Wait(3.0)
+	DoRefresh()
+endEvent""", label="activator onload refresh")
 save("_M_ActivatorScript", t)
 
 # ---- Alias: gathering counter -----------------------------------------------------------------------------------------------

@@ -46,3 +46,6 @@ Board unresponsive in Whiterun (and 4-5 clicks needed in Morthal on an earlier r
 
 ## 0.4.2 (2026-12-10)
 0.4.1 Whiterun log: refresh 27 s (cap stopped it at 25 s), watchdog never fired, still 5 clicks to open: the half-second gaps are too short. Activator script now does not lock the board (BlockWhileRefreshing = false). Deployed to the test list. TEST in Whiterun: the board should open on the first click even while "Update Trigger" is running. If it still takes several clicks, the lock was not the cause (look at the board / activation itself). Risk not yet seen: taking a missive while its quest is being reset.
+
+## 0.4.3 (2026-12-10)
+0.4.2 tested: board opens on the first click, but notes keep filling in while you stand there (refresh starts at the trigger next to the board). Now DoRefresh() also runs from OnLoad / OnCellAttach of the trigger (3 s after, gated by LastUpdate); the trigger stays as fallback. Unverified: whether the trigger ref fires OnLoad or OnCellAttach (the log lines "board trigger loaded" / "board cell attached" show which). TEST: arrive in Whiterun from a distance; the board should already be full when you get there.
