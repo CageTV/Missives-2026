@@ -47,7 +47,9 @@ DELIV_N = "Missives - Deliveries in Skyrim.esp"
 DQE_N = "Missives - Deliveries in Skyrim - Quest Edits for Unique Missive Boards.esp"
 COMPAT_N = "Missives 2026 - Quest Edits Compat.esp"
 put(os.path.join(CP, "ids", COMPAT_N), "compat/ids/" + COMPAT_N)
-for n in (QE_N, DELIV_N, DQE_N):
+MEX_N = "MissivesExpansion.esp"
+WITH_MEX = "--with-mex" in sys.argv  # light copy of Voice and Quest Expansion (JaySerpa, GiraPomba): permission not confirmed, test builds only
+for n in (QE_N, DELIV_N, DQE_N) + ((MEX_N,) if WITH_MEX else ()):
     put(os.path.join(CP, "esl", n), "compat/esl/" + n)
 put(os.path.join(HERE, "build", "mesh", "MissiveBoard.nif"), "mesh/MissiveBoard.nif")
 put(os.path.join(HERE, "docs", "README-package.txt"), "README.txt")
@@ -62,11 +64,14 @@ ESL_WARNING = ("WARNING: for a NEW GAME only, and only if you use no patch for M
                "Every record is renumbered, so an existing save that has Missives in it will break, and any other plugin that lists Missives.esp as a master "
                "will point at the WRONG records and leave the boards empty (they need their own light versions, which are not provided): Missives - Worldspace Additions, "
                "Missives - Voice and Quest Expansion (MissivesExpansion.esp), Missives - Boards Redone, Bounty Hunter - Missives Patch, Headhunter's Missives patch. "
-               "DISABLE those plugins first (this page marks the edition as not usable when it finds one active). Needs Skyrim SE/AE 1.6.1130 or newer "
+               "DISABLE those plugins first (this page shows a warning when it finds one active). Needs Skyrim SE/AE 1.6.1130 or newer "
                "(not Skyrim VR). Install this mod above the original Missives in your mod manager so that this Missives.esp wins.")
 
 
-ESL_BAD = "".join(f'<fileDependency file="{escape(f)}" state="Active"/>' for f in ("MissivesExpansion.esp", "Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp"))
+ESL_BAD = "".join(f'<fileDependency file="{escape(f)}" state="Active"/>' for f in (("Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp") if "--with-mex" in sys.argv else ("MissivesExpansion.esp", "Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp")))
+
+MEX_DESC = ("Missives - Voice and Quest Expansion (JaySerpa and GiraPomba, Nexus 166094): 20 new missive types and more voice lines. ESL edition only: a light copy of MissivesExpansion.esp "
+            "under the same file name, pointing at the renumbered Missives.esp (it overwrites the original). With the Fixes / Merged edition the original keeps working. Pre-selected when the original is active.")
 
 QE_DESC = ("Missives - Quest Edits for Unique Missive Boards (Missile, Nexus 112095) edits the board condition of every Missives quest so that replaced "
            "boards (Boards Redone, Witcher boards, Unique Missive Boards) keep working. It edits the same 27 hunt quests as this mod's fixes, so whichever "
@@ -102,7 +107,7 @@ compat_step = f"""    <installStep name="Compatibility patches">
       <optionalFileGroups order="Explicit">
         <group name="Patches for add-ons of Missives (pre-selected when the original is in your mod list)" type="SelectAny">
           <plugins order="Explicit">
-{plugin_xml("Quest Edits for Unique Missive Boards (Missile)", QE_DESC, "qe", QE_N)}{plugin_xml("Missives are in Skyrim (lordmentat), ESL edition only", DELIV_DESC, "deliv", DELIV_N, True)}{plugin_xml("Deliveries + Quest Edits patch, ESL edition only", DQE_DESC, "dqe", DQE_N, True)}          </plugins>
+{plugin_xml("Quest Edits for Unique Missive Boards (Missile)", QE_DESC, "qe", QE_N)}{plugin_xml("Missives are in Skyrim (lordmentat), ESL edition only", DELIV_DESC, "deliv", DELIV_N, True)}{plugin_xml("Deliveries + Quest Edits patch, ESL edition only", DQE_DESC, "dqe", DQE_N, True)}{plugin_xml("Voice and Quest Expansion (JaySerpa, GiraPomba), ESL edition only", MEX_DESC, "mex", MEX_N, True) if WITH_MEX else ""}          </plugins>
         </group>
       </optionalFileGroups>
     </installStep>
@@ -138,6 +143,7 @@ cond = ("  <conditionalFileInstalls><patterns>"
         + pattern(esl + '<flagDependency flag="qe" value="On"/>', [("compat\\esl\\" + QE_N, QE_N)])
         + pattern(esl + '<flagDependency flag="deliv" value="On"/>', [("compat\\esl\\" + DELIV_N, DELIV_N)])
         + pattern(esl + '<flagDependency flag="qe" value="On"/><flagDependency flag="deliv" value="On"/><flagDependency flag="dqe" value="On"/>', [("compat\\esl\\" + DQE_N, DQE_N)])
+        + (pattern(esl + '<flagDependency flag="mex" value="On"/>', [("compat\\esl\\" + MEX_N, MEX_N)]) if WITH_MEX else "")
         + pattern('<flagDependency flag="board" value="merged"/>', [("mesh\\MissiveBoard.nif", "meshes\\Clutter\\Missives\\MissiveBoard.nif")])
         + "</patterns></conditionalFileInstalls>\n")
 
@@ -170,7 +176,7 @@ config = f"""<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:n
               <conditionFlags><flag name="edition">esl</flag></conditionFlags>
               <description>{escape(ESL_WARNING)}</description>
               <files><file source="esl\\Missives.esp" destination="Missives.esp"/></files>
-              <typeDescriptor><dependencyType><defaultType name="Optional"/><patterns><pattern><dependencies operator="Or">{ESL_BAD}</dependencies><type name="NotUsable"/></pattern></patterns></dependencyType></typeDescriptor>
+              <typeDescriptor><dependencyType><defaultType name="Optional"/><patterns><pattern><dependencies operator="Or">{ESL_BAD}</dependencies><type name="CouldBeUsable"/></pattern></patterns></dependencyType></typeDescriptor>
             </plugin>
           </plugins>
         </group>

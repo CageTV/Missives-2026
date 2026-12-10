@@ -7,4 +7,4 @@ Missives 2026 0.5.1, first public release. An update layer for Missives 2.03 by 
 - Auto-detected patches for Quest Edits and Missives are in Skyrim (light copies for the ESL edition).
 - Optional board mesh with fewer shapes.
 - Limits: the ESL edition needs light versions of any plugin that has Missives.esp as a master (Worldspace Additions, Headhunter and Bounty Hunter patches, Boards Redone); only the ones listed above are provided. The ESL edition, the compatibility plugins and the mesh are not tested in game.
-- ESL edition: the installer marks it as not usable when Missives - Voice and Quest Expansion, Boards Redone or the Bounty Hunter Missives patch is active; with any plugin that has Missives.esp as master active, the board stays empty. Disable those first.
+- ESL edition: the installer shows a warning when Missives - Voice and Quest Expansion, Boards Redone or the Bounty Hunter Missives patch is active; with any plugin that has Missives.esp as master active, the board stays empty. Disable those first.

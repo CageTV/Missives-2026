@@ -5,7 +5,7 @@
    later plugin of the two silently undoes the other.
 2. Light (ESL edition) copies, renumbered with esl/remap.json so they point at the renumbered Missives.esp. Same file names as the originals,
    so they overwrite them: Quest Edits (with our 27 quests already forwarded), Missives are in Skyrim (Deliveries, lordmentat),
-   its Quest Edits patch. `--with-bhp` also builds the Bounty Hunter Missives patch (permission not confirmed: left out of the package by default).
+   its Quest Edits patch, Missives - Voice and Quest Expansion (PigeonSerpa; MissivesExpansion.esp). `--with-bhp` also builds the Bounty Hunter Missives patch (permission not confirmed: left out of the package by default).
 
 Sources are the user's installed copies in E:/MO2_test/mods. Output: build/compat/{ids,esl}/<file>.esp. Needs the toolkit's Spriggit wrapper;
 short scratch paths because Spriggit fails on long nested ones. Nothing in the game or mod folders is written.
@@ -26,6 +26,7 @@ DELIV = ("Missives - Deliveries in Skyrim.esp", M + "/Missives are in Skyrim/Mis
 DQE = ("Missives - Deliveries in Skyrim - Quest Edits for Unique Missive Boards.esp",
        M + "/Missives are in Skyrim Patch/Missives - Deliveries in Skyrim - Quest Edits for Unique Missive Boards.esp")
 BHP = ("Bounty Hunter - Missives Patch.esp", M + "/Bounty Hunter - Bounty Perks/Bounty Hunter - Missives Patch.esp")
+MEX = ("MissivesExpansion.esp", M + "/Missives - Voice and Quest Expansion/MissivesExpansion.esp")
 COMPAT = "Missives 2026 - Quest Edits Compat.esp"
 
 
@@ -105,7 +106,7 @@ def build(ydir, name, variant):
 fresh(SCR)
 fresh(OUT)
 y = {}
-for key, (name, path) in dict(orig=("Missives.esp", ORIG), qe=QE, deliv=DELIV, dqe=DQE, bhp=BHP).items():
+for key, (name, path) in dict(orig=("Missives.esp", ORIG), qe=QE, deliv=DELIV, dqe=DQE, mex=MEX, bhp=BHP).items():
     if key == "bhp" and "--with-bhp" not in sys.argv:
         continue
     y[key] = SCR + "/y_" + key
@@ -144,7 +145,7 @@ remap_dir(compat, cl)
 build(cl, COMPAT, "esl")
 
 # --- light copies of the originals, same file names
-sources = dict(qe=(QE[0], qe_fixed), deliv=(DELIV[0], y["deliv"]), dqe=(DQE[0], y["dqe"]))
+sources = dict(qe=(QE[0], qe_fixed), deliv=(DELIV[0], y["deliv"]), dqe=(DQE[0], y["dqe"]), mex=(MEX[0], y["mex"]))
 if "bhp" in y:
     sources["bhp"] = (BHP[0], y["bhp"])
 for key, (name, ydir) in sources.items():

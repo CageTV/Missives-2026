@@ -53,3 +53,6 @@ Board unresponsive in Whiterun (and 4-5 clicks needed in Morthal on an earlier r
 
 ## 0.5.1 (2026-12-10)
 First ESL run (wild list): the board was empty. Papyrus log: hundreds of "Property ... cannot be bound because (FE097xxx) is not the right type" with ids such as FE0970C8 = original id 0x00F0C8 cut to 12 bits. Cause: MissivesExpansion.esp, Missives - Boards Redone.esp and Bounty Hunter - Missives Patch.esp were active; they have Missives.esp as master and still use the original ids. Not a bug of the light plugin. The ESL edition now warns/NotUsable in the FOMOD; docs name the plugins. TEST: disable those three, new game, check the board.
+
+## 0.5.2 (2026-12-10)
+0.5.1 marked the ESL edition NotUsable when the three plugins were active; MO2 then refuses to select it. Now CouldBeUsable (warning only). Light copy of MissivesExpansion.esp (Voice and Quest Expansion, JaySerpa + GiraPomba, Nexus 166094) built by build_compat.py, verified (79 overrides, no missing ids, light, header 1.71); it is in the TEST package only (package.py --with-mex, release/Missives 2026 0.5.2-mextest.zip) and in E:/MO2_test/mods/Missives 2026: authors' permission NOT confirmed, do not publish. TEST: ESL edition, new game, disable Boards Redone + Bounty Hunter Missives patch, Missives 2026 above Voice and Quest Expansion in priority.
