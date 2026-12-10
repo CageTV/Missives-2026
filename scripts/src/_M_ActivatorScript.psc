@@ -17,6 +17,7 @@ ObjectReference Property MissiveBoard Auto
 
 float LastUpdate = -100.0
 float RefreshStart = 0.0
+bool BlockWhileRefreshing = false
 
 Event OnLoad()
 	; a game saved or loaded during a refresh keeps the block: clear it
@@ -38,11 +39,11 @@ Event OnTriggerEnter(ObjectReference akActionRef)
 		Debug.Trace("Missives: Update Trigger Triggered")
 		LastUpdate = GameDaysPassed.GetValue()
 		
-		if(MissiveBoard)
+		if(MissiveBoard && BlockWhileRefreshing)
 			MissiveBoard.BlockActivation(true)
 			RegisterForSingleUpdate(30.0)
-		else
-			Debug.Trace("Missives: the update trigger has no MissiveBoard property; the board cannot be blocked while it refreshes")
+		elseif(!MissiveBoard)
+			Debug.Trace("Missives: the update trigger has no MissiveBoard property")
 		endIf
 
 		RefreshStart = Utility.GetCurrentRealTime()
@@ -65,7 +66,7 @@ endEvent
 
 ; a gap between the quest lists: the board answers a click here instead of staying locked until the whole refresh ends
 Function BoardOpen()
-	if(MissiveBoard)
+	if(MissiveBoard && BlockWhileRefreshing)
 		MissiveBoard.BlockActivation(false)
 		Utility.Wait(0.5)
 		if(Utility.GetCurrentRealTime() - RefreshStart < 30.0)

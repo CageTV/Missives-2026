@@ -187,6 +187,28 @@ t = rep(t, """	while(QuestIndex < QuestCount)
 			return
 		endIf
 		if(Utility.RandomInt() < QuestChance)""", label="activator time cap")
+# 0.4.2: the 0.4.1 log showed a 27 s refresh (the cap worked) and still 5 clicks to open the board: the half-second gaps are too short to hit. Do not lock the
+# board at all while it refreshes (BlockWhileRefreshing = false); the unblock on load and the traces stay. Set it true to get the old behaviour back.
+t = rep(t, """float RefreshStart = 0.0
+""", """float RefreshStart = 0.0
+bool BlockWhileRefreshing = false
+""", label="activator block flag var")
+t = rep(t, """		if(MissiveBoard)
+			MissiveBoard.BlockActivation(true)
+			RegisterForSingleUpdate(30.0)
+		else
+			Debug.Trace("Missives: the update trigger has no MissiveBoard property; the board cannot be blocked while it refreshes")
+		endIf
+""", """		if(MissiveBoard && BlockWhileRefreshing)
+			MissiveBoard.BlockActivation(true)
+			RegisterForSingleUpdate(30.0)
+		elseif(!MissiveBoard)
+			Debug.Trace("Missives: the update trigger has no MissiveBoard property")
+		endIf
+""", label="activator no block")
+t = rep(t, """Function BoardOpen()
+	if(MissiveBoard)""", """Function BoardOpen()
+	if(MissiveBoard && BlockWhileRefreshing)""", label="activator gap flag")
 save("_M_ActivatorScript", t)
 
 # ---- Alias: gathering counter -----------------------------------------------------------------------------------------------

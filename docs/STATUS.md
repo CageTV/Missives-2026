@@ -43,3 +43,6 @@ FOMOD with three editions: Fixes plugin (override), Merged Missives.esp (the ori
 
 ## 0.4.1 (2026-12-10)
 Board unresponsive in Whiterun (and 4-5 clicks needed in Morthal on an earlier run). Log: the refresh took 74 s (12:22:30 to 12:23:44), 16 s in another run; the board stays locked until it ends and the 30 s watchdog left no trace. Activator script only: lock per quest list with a 0.5 s gap, 25 s cap on starting quests, traces for duration and watchdog. Deployed to E:/MO2_test/mods/Missives 2026 (old pex in build/backup_pex_030). TEST in Whiterun: walk into the trigger, then click the board during and after; the Papyrus log lines "Quests Updated in N s" and "watchdog unblocked" show what happened.
+
+## 0.4.2 (2026-12-10)
+0.4.1 Whiterun log: refresh 27 s (cap stopped it at 25 s), watchdog never fired, still 5 clicks to open: the half-second gaps are too short. Activator script now does not lock the board (BlockWhileRefreshing = false). Deployed to the test list. TEST in Whiterun: the board should open on the first click even while "Update Trigger" is running. If it still takes several clicks, the lock was not the cause (look at the board / activation itself). Risk not yet seen: taking a missive while its quest is being reset.
