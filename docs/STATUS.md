@@ -49,3 +49,4 @@ Board unresponsive in Whiterun (and 4-5 clicks needed in Morthal on an earlier r
 
 ## 0.4.3 (2026-12-10)
 0.4.2 tested: board opens on the first click, but notes keep filling in while you stand there (refresh starts at the trigger next to the board). Now DoRefresh() also runs from OnLoad / OnCellAttach of the trigger (3 s after, gated by LastUpdate); the trigger stays as fallback. Unverified: whether the trigger ref fires OnLoad or OnCellAttach (the log lines "board trigger loaded" / "board cell attached" show which). TEST: arrive in Whiterun from a distance; the board should already be full when you get there.
+0.4.3 TESTED OK in Whiterun (2026-12-10): board full on arrival, opens on the first click.
