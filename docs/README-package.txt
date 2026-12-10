@@ -1,4 +1,4 @@
-Missives 2026 0.5.4
+Missives 2026 0.5.5
 ===================
 
 An update layer for Missives (Nexus 17576) by IronDusk33. It adds native settings, fixes the quest scripts and fixes quest data, with a choice
@@ -56,6 +56,7 @@ The installer looks at your mod list and pre-selects what applies.
   ESL edition only: light copies (same file names, they overwrite the originals) of "Missives are in Skyrim" (lordmentat; modelled on lordmentat's plugin,
     credit to lordmentat) and of the patch that joins it with Quest Edits.
   ESL edition only: a light copy of Missives - Voice and Quest Expansion (JaySerpa, GiraPomba), same file name (MissivesExpansion.esp), overwrites the original.
+  ESL edition only: a light copy of the Missives patch of Bounty Hunter - Bounty Perks (Missile), same file name (Bounty Hunter - Missives Patch.esp).
   Not included: Missives - Worldspace Additions (not touched; with the ESL edition anyone who wants it has to make a light version themselves) and a
     light copy of Boards Redone (use the Fixes or Merged edition with it). Headhunter - Bounties Redone, its Missives patch, Bounty Hunter and
     The Notice Board SE are not changed: with the Fixes / Merged edition they work as before; with the ESL edition the plugins that have Missives.esp
@@ -75,5 +76,5 @@ Remove the mod. Missives goes back to the SkyUI MCM; your values stay in the sav
 CREDITS AND LICENCE
 -------------------
 Missives is by IronDusk33. The patched scripts and the optional board mesh are modified copies of the originals; all quests, records and assets are theirs.
-Quest Edits for Unique Missive Boards and its patch: Missile. Missives are in Skyrim: lordmentat. Voice and Quest Expansion: JaySerpa and GiraPomba. Light copies of those plugins are renumbered with the original data unchanged.
+Quest Edits for Unique Missive Boards, its patch and the Bounty Hunter Missives patch: Missile. Missives are in Skyrim: lordmentat. Voice and Quest Expansion: JaySerpa and GiraPomba. Light copies of those plugins are renumbered with the original data unchanged.
 The DLL is released under the GNU General Public License v3 or later (see LICENSE.txt and NOTICE.txt). Source: see NOTICE.txt.

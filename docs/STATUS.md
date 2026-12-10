@@ -62,3 +62,6 @@ ESL run 2: board still empty. Papyrus log: 126 "not the right type" errors (ids 
 
 ## 0.5.4 (2026-12-10)
 ESL run 3 (0.5.3): DLL loads fine (34 of 34, logo loaded, "Quests Updated in 18.7 s", 13 quests started) but the board is empty and plugins.txt still has Boards Redone and Bounty Hunter - Missives Patch active. Byte check: Boards Redone overrides 13 REFRs of Missives.esp (the board placements) and the BHP 30 quests; with the light Missives.esp 13/13 and 26/30 hit a record of another type. 0.5.3's conflict check (TESFile::masterPtrs) found nothing at runtime; 0.5.4 reads the TES4 header instead. NOT tested in game.
+
+## 0.5.5 (2026-12-10)
+Light copy of Bounty Hunter - Missives Patch.esp (Missile allows patches) built (build_compat --with-bhp, now always staged), verified: 30 overrides, none missing or wrong type, light. FOMOD option "bhp" (ESL only), the ESL warning no longer lists it. The Headhunter Missives patch is not installed here, so no copy; the installed Headhunter plugins have no Missives master. NOT tested in game.

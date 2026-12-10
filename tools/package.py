@@ -48,8 +48,9 @@ DQE_N = "Missives - Deliveries in Skyrim - Quest Edits for Unique Missive Boards
 COMPAT_N = "Missives 2026 - Quest Edits Compat.esp"
 put(os.path.join(CP, "ids", COMPAT_N), "compat/ids/" + COMPAT_N)
 MEX_N = "MissivesExpansion.esp"
+BHP_N = "Bounty Hunter - Missives Patch.esp"
 WITH_MEX = True  # light copy of Voice and Quest Expansion (JaySerpa, GiraPomba allow patches, confirmed 2026-12-10)
-for n in (QE_N, DELIV_N, DQE_N) + ((MEX_N,) if WITH_MEX else ()):
+for n in (QE_N, DELIV_N, DQE_N, BHP_N) + ((MEX_N,) if WITH_MEX else ()):
     put(os.path.join(CP, "esl", n), "compat/esl/" + n)
 put(os.path.join(HERE, "build", "mesh", "MissiveBoard.nif"), "mesh/MissiveBoard.nif")
 put(os.path.join(HERE, "docs", "README-package.txt"), "README.txt")
@@ -63,12 +64,15 @@ MERGED_DESC = ("The original Missives.esp with the fixes merged into it: one plu
 ESL_WARNING = ("WARNING: for a NEW GAME only, and only if you use no patch for Missives. This Missives.esp is light (ESL): it takes no load order slot. "
                "Every record is renumbered, so an existing save that has Missives in it will break, and any other plugin that lists Missives.esp as a master "
                "will point at the WRONG records and leave the boards empty (they need their own light versions, which are not provided): Missives - Worldspace Additions, "
-               "Missives - Voice and Quest Expansion (MissivesExpansion.esp), Missives - Boards Redone, Bounty Hunter - Missives Patch, Headhunter's Missives patch. "
+               "Missives - Voice and Quest Expansion (MissivesExpansion.esp), Missives - Boards Redone, Headhunter's Missives patch. "
                "DISABLE those plugins first (this page shows a warning when it finds one active). Needs Skyrim SE/AE 1.6.1130 or newer "
                "(not Skyrim VR). Install this mod above the original Missives in your mod manager so that this Missives.esp wins.")
 
 
-ESL_BAD = "".join(f'<fileDependency file="{escape(f)}" state="Active"/>' for f in (("Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp") if True else ("MissivesExpansion.esp", "Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp")))
+ESL_BAD = "".join(f'<fileDependency file="{escape(f)}" state="Active"/>' for f in (("Missives - Boards Redone.esp",) if True else ("MissivesExpansion.esp", "Missives - Boards Redone.esp", "Bounty Hunter - Missives Patch.esp")))
+
+BHP_DESC = ("The Missives patch of Bounty Hunter - Bounty Perks (Missile, Nexus 109031): the Missives kill quests pay bounty perks. ESL edition only: a light copy of 'Bounty Hunter - Missives Patch.esp' "
+            "under the same file name, pointing at the renumbered Missives.esp (it overwrites the original). With the Fixes / Merged edition the original keeps working. Pre-selected when the original is active.")
 
 MEX_DESC = ("Missives - Voice and Quest Expansion (JaySerpa and GiraPomba, Nexus 166094): 20 new missive types and more voice lines. ESL edition only: a light copy of MissivesExpansion.esp "
             "under the same file name, pointing at the renumbered Missives.esp (it overwrites the original). With the Fixes / Merged edition the original keeps working. Pre-selected when the original is active.")
@@ -107,7 +111,7 @@ compat_step = f"""    <installStep name="Compatibility patches">
       <optionalFileGroups order="Explicit">
         <group name="Patches for add-ons of Missives (pre-selected when the original is in your mod list)" type="SelectAny">
           <plugins order="Explicit">
-{plugin_xml("Quest Edits for Unique Missive Boards (Missile)", QE_DESC, "qe", QE_N)}{plugin_xml("Missives are in Skyrim (lordmentat), ESL edition only", DELIV_DESC, "deliv", DELIV_N, True)}{plugin_xml("Deliveries + Quest Edits patch, ESL edition only", DQE_DESC, "dqe", DQE_N, True)}{plugin_xml("Voice and Quest Expansion (JaySerpa, GiraPomba), ESL edition only", MEX_DESC, "mex", MEX_N, True) if WITH_MEX else ""}          </plugins>
+{plugin_xml("Quest Edits for Unique Missive Boards (Missile)", QE_DESC, "qe", QE_N)}{plugin_xml("Missives are in Skyrim (lordmentat), ESL edition only", DELIV_DESC, "deliv", DELIV_N, True)}{plugin_xml("Deliveries + Quest Edits patch, ESL edition only", DQE_DESC, "dqe", DQE_N, True)}{plugin_xml("Voice and Quest Expansion (JaySerpa, GiraPomba), ESL edition only", MEX_DESC, "mex", MEX_N, True) if WITH_MEX else ""}{plugin_xml("Bounty Hunter - Bounty Perks Missives patch (Missile), ESL edition only", BHP_DESC, "bhp", BHP_N, True)}          </plugins>
         </group>
       </optionalFileGroups>
     </installStep>
@@ -143,6 +147,7 @@ cond = ("  <conditionalFileInstalls><patterns>"
         + pattern(esl + '<flagDependency flag="qe" value="On"/>', [("compat\\esl\\" + QE_N, QE_N)])
         + pattern(esl + '<flagDependency flag="deliv" value="On"/>', [("compat\\esl\\" + DELIV_N, DELIV_N)])
         + pattern(esl + '<flagDependency flag="qe" value="On"/><flagDependency flag="deliv" value="On"/><flagDependency flag="dqe" value="On"/>', [("compat\\esl\\" + DQE_N, DQE_N)])
+        + pattern(esl + '<flagDependency flag="bhp" value="On"/>', [("compat\\esl\\" + BHP_N, BHP_N)])
         + (pattern(esl + '<flagDependency flag="mex" value="On"/>', [("compat\\esl\\" + MEX_N, MEX_N)]) if WITH_MEX else "")
         + pattern('<flagDependency flag="board" value="merged"/>', [("mesh\\MissiveBoard.nif", "meshes\\Clutter\\Missives\\MissiveBoard.nif")])
         + "</patterns></conditionalFileInstalls>\n")
