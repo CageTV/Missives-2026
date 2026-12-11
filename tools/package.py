@@ -49,7 +49,7 @@ COMPAT_N = "Missives 2026 - Quest Edits Compat.esp"
 put(os.path.join(CP, "ids", COMPAT_N), "compat/ids/" + COMPAT_N)
 MEX_N = "MissivesExpansion.esp"
 BHP_N = "Bounty Hunter - Missives Patch.esp"
-BR_N = "Missives - Boards Redone.esp"  # light copy of Boards Redone (author allows patches that need the original; the user decides before it is published)
+BR_N = "Missives - Boards Redone.esp"  # light copy of Boards Redone (author allows patches that need the original; user confirmed 2026-12-11 that AI-made patches are fine)
 WITH_MEX = True  # light copy of Voice and Quest Expansion (JaySerpa, GiraPomba allow patches, confirmed 2026-12-10)
 for n in (QE_N, DELIV_N, DQE_N, BHP_N, BR_N) + ((MEX_N,) if WITH_MEX else ()):
     put(os.path.join(CP, "esl", n), "compat/esl/" + n)
