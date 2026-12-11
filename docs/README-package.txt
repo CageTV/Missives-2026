@@ -41,7 +41,7 @@ Install with a mod manager (the installer asks which edition you want):
   ESL edition: the same, renumbered into the light range. NEW GAME ONLY, and not with any other plugin that has Missives.esp as a master: they point
   at the wrong records and the boards stay EMPTY. Disable them first: Missives - Worldspace Additions and Headhunter's Missives patch, unless the installer offers a light copy (see below). Needs SE/AE 1.6.1130 or newer.
 For the merged and ESL editions install this mod above the original Missives in your mod manager so that its Missives.esp wins.
-Load order: in the mod list, put Missives 2026 above the original Missives and above every Missives add-on you use (Quest Edits, Missives are in Skyrim and its patch,
+Load order: Missives 2026 must win everything. In the mod list, put it above the original Missives and above every Missives add-on you use (Quest Edits, Missives are in Skyrim and its patch,
   Voice and Quest Expansion, Boards Redone, Bounty Hunter - Bounty Perks), so that its files (and, in the ESL edition, its light copies of the add-ons) win.
   Plugins: Missives.esp first, add-ons below it, a patch below the plugin it patches (the Bounty Hunter patch below Bounty Perks, the Deliveries + Quest Edits
   patch below both). Fixes edition: Missives 2026 - Fixes.esp goes below Missives.esp and below any Missives patch. The "Quest Edits Compat" plugin (Fixes and
@@ -83,3 +83,6 @@ CREDITS AND LICENCE
 Missives is by IronDusk33. The patched scripts and the optional board mesh are modified copies of the originals; all quests, records and assets are theirs.
 Quest Edits for Unique Missive Boards, its patch and the Bounty Hunter Missives patch: Missile. Missives are in Skyrim: lordmentat. Voice and Quest Expansion: JaySerpa and GiraPomba. Light copies of those plugins are renumbered with the original data unchanged.
 The DLL is released under the GNU General Public License v3 or later (see LICENSE.txt and NOTICE.txt). Source: see NOTICE.txt.
+ESL edition patches (light copies, same file names, installer pre-selects them): Quest Edits, Missives are in Skyrim + its Quest Edits patch, Voice and Quest Expansion, Boards Redone, Bounty Hunter - Missives Patch.
+ESL edition plugin order: Missives.esp, MissivesExpansion, Deliveries, Quest Edits, Deliveries + Quest Edits patch, Bounty Perks, Bounty Hunter patch, Boards Redone.
+Not available for the ESL edition: Worldspace Additions, Headhunter's Missives patch (disable them).

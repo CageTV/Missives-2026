@@ -36,7 +36,7 @@ Requirements: [b]Missives 2.03[/b], SKSE, Address Library, [b]SKSE Menu Framewor
 [/list]
 [b]Load order[/b]
 [list]
-[*][b]Mod list (priority):[/b] put Missives 2026 [b]above[/b] the original Missives and above every Missives add-on you use (Quest Edits, Missives are in Skyrim and its patch, Voice and Quest Expansion, Boards Redone, Bounty Hunter - Bounty Perks). With the Merged and ESL editions this is what makes the new Missives.esp win; with the ESL edition it also makes the light copies of the add-ons win over the originals.
+[*][b]Mod list (priority): Missives 2026 must win everything.[/b] Put it [b]above[/b] the original Missives and above every Missives add-on you use (Quest Edits, Missives are in Skyrim and its patch, Voice and Quest Expansion, Boards Redone, Bounty Hunter - Bounty Perks). That is what makes the new Missives.esp and, in the ESL edition, the light copies of the add-ons win over the originals. It also keeps the fixed scripts: Missives 2026 replaces _M_QuestKillScript and the other quest scripts, and it carries the Bounty Perks reward bonus.
 [*][b]Plugins:[/b] Missives.esp first, then its add-ons below it (a patch always below the plugin it patches: the Bounty Hunter patch below Bounty Perks, the Deliveries + Quest Edits patch below both). The Fixes edition adds Missives 2026 - Fixes.esp below Missives.esp and below any Missives patch. Order among the add-ons themselves does not matter: they override the same quests with the same conditions.
 [*][b]Quest Edits compatibility plugin[/b] (Fixes and Merged editions): load it after both Quest Edits and the Fixes plugin, never above them.
 [*][b]ESL edition:[/b] never mix a light Missives.esp with an original add-on that has Missives.esp as a master. The Missives menu and Missives.log name any such plugin.
@@ -46,8 +46,17 @@ Requirements: [b]Missives 2.03[/b], SKSE, Address Library, [b]SKSE Menu Framewor
 [list]
 [*][color=#ff6f6f][b]New game only.[/b][/color] All 2,083 records were renumbered, so an existing save will not match.
 [*][color=#ff6f6f][b]Any plugin that has Missives.esp as a master will point at the wrong records[/b][/color] and needs its own light version made. I am not making those. I only provide the ones listed below, and I have no plans for more. With such a plugin active the board stays [b]empty[/b]: [b]disable them[/b] for the ESL edition. That includes [b]Missives - Worldspace Additions[/b] (not touched; if you want it for the ESL edition, you can make the light version yourself), and the Missives patch of Headhunter. Boards Redone and the Bounty Hunter patch have light copies in the installer. The Missives menu and Missives.log name any plugin that still uses the old ids, light or not.
-[*]Provided as light copies (the installer detects the originals and overwrites them with the same file names): [b]Missives - Quest Edits for Unique Missive Boards[/b], [b]Missives are in Skyrim[/b] with its patch, [b]Missives - Voice and Quest Expansion[/b], and the Missives patch of [b]Bounty Hunter - Bounty Perks[/b].
-[*]The ESL edition has had far less testing than the Fixes edition. Report problems with the Missives.log attached.
+[*][b]Patches available for the ESL edition[/b] (light copies, same file names as the originals; the installer pre-selects each one whose original is active and they overwrite it, so install this mod above them):
+[list]
+[*]Missives - Quest Edits for Unique Missive Boards (Missile)
+[*]Missives are in Skyrim (lordmentat) and its Quest Edits patch
+[*]Missives - Voice and Quest Expansion (JaySerpa, GiraPomba)
+[*]Missives - Boards Redone
+[*]Bounty Hunter - Missives Patch (Missile; needs Bounty Hunter - Bounty Perks)
+[/list]
+[*][b]Load order of the ESL edition:[/b] Missives.esp, Voice and Quest Expansion, Missives are in Skyrim, Quest Edits, the Deliveries + Quest Edits patch, Bounty Hunter - Bounty Perks, the Bounty Hunter Missives patch, then Boards Redone. Every patch is below Missives.esp and below the plugin it patches. In the mod list, Missives 2026 is above all of them.
+[*]Not available for the ESL edition: Missives - Worldspace Additions, the Missives patch of Headhunter. Disable them.
+[*]The ESL edition has had less testing than the Fixes edition. Report problems with the Missives.log attached.
 [/list]
 [color=#7fd6a5]Fixes and Merged editions: everything that worked before still works, including Worldspace Additions and the other patches.[/color]
 
@@ -62,7 +71,7 @@ Not replaced, keep them if you use them (with the Fixes or Merged edition): Ques
 [list]
 [*][b]Quest Edits for Unique Missive Boards[/b] edits the same 27 hunt quests as this fix. The installer adds a compatibility plugin so neither undoes the other (keep it below Quest Edits).
 [*][b]The Notice Board SE[/b] needs nothing, it is independent of Missives.
-[*][b]Headhunter - Bounties Redone[/b] and [b]Bounty Hunter - Bounty Perks[/b]: unchanged with the Fixes and Merged editions. With the ESL edition the installer adds a light copy of Bounty Hunter's Missives patch; Headhunter has no Missives patch here.
+[*][b]Headhunter - Bounties Redone[/b] and its notice board plugin do not use Missives.esp and need no patch. [b]Bounty Hunter - Bounty Perks[/b]: unchanged with the Fixes and Merged editions; with the ESL edition the installer adds a light copy of its Missives patch. Its perk bonus on kill quest pay keeps working.
 [/list]
 
 [size=4][b][color=#6fb3ff]Optional: board mesh with fewer draw calls[/color][/b][/size]
