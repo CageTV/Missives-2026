@@ -34,6 +34,13 @@ Requirements: [b]Missives 2.03[/b], SKSE, Address Library, [b]SKSE Menu Framewor
 [*][b]Merged[/b]: the original with the fixes merged in. Same FormIDs, same file name, so saves and every patch keep working, one plugin fewer.
 [*][b]ESL (light)[/b]: the same, renumbered into the light range to free a plugin slot.
 [/list]
+[b]Load order[/b]
+[list]
+[*][b]Mod list (priority):[/b] put Missives 2026 [b]above[/b] the original Missives and above every Missives add-on you use (Quest Edits, Missives are in Skyrim and its patch, Voice and Quest Expansion, Boards Redone, Bounty Hunter - Bounty Perks). With the Merged and ESL editions this is what makes the new Missives.esp win; with the ESL edition it also makes the light copies of the add-ons win over the originals.
+[*][b]Plugins:[/b] Missives.esp first, then its add-ons below it (a patch always below the plugin it patches: the Bounty Hunter patch below Bounty Perks, the Deliveries + Quest Edits patch below both). The Fixes edition adds Missives 2026 - Fixes.esp below Missives.esp and below any Missives patch. Order among the add-ons themselves does not matter: they override the same quests with the same conditions.
+[*][b]Quest Edits compatibility plugin[/b] (Fixes and Merged editions): load it after both Quest Edits and the Fixes plugin, never above them.
+[*][b]ESL edition:[/b] never mix a light Missives.esp with an original add-on that has Missives.esp as a master. The Missives menu and Missives.log name any such plugin.
+[/list]
 
 [size=4][b][color=#ff6f6f]ESL edition: limits, please read[/color][/b][/size]
 [list]
