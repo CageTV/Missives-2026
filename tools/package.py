@@ -126,8 +126,8 @@ compat_step = f"""    <installStep name="Compatibility patches">
               <typeDescriptor><type name="Recommended"/></typeDescriptor>
             </plugin>
             <plugin name="Board with fewer shapes (optional)">
-              <conditionFlags><flag name="board">merged</flag></conditionFlags>
               <description>{escape(MESH_DESC)}</description>
+              <conditionFlags><flag name="board">merged</flag></conditionFlags>
               <typeDescriptor><type name="Optional"/></typeDescriptor>
             </plugin>
           </plugins>
@@ -169,20 +169,20 @@ config = f"""<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:n
         <group name="Which Missives plugin" type="SelectExactlyOne">
           <plugins order="Explicit">
             <plugin name="Fixes plugin (recommended)">
-              <conditionFlags><flag name="edition">fixes</flag></conditionFlags>
               <description>{escape(FIXES_DESC)}</description>
+              <conditionFlags><flag name="edition">fixes</flag></conditionFlags>
               <files><file source="fixes\\Missives 2026 - Fixes.esp" destination="Missives 2026 - Fixes.esp"/></files>
               <typeDescriptor><type name="Recommended"/></typeDescriptor>
             </plugin>
             <plugin name="Merged Missives.esp">
-              <conditionFlags><flag name="edition">merged</flag></conditionFlags>
               <description>{escape(MERGED_DESC)}</description>
+              <conditionFlags><flag name="edition">merged</flag></conditionFlags>
               <files><file source="merged\\Missives.esp" destination="Missives.esp"/></files>
               <typeDescriptor><type name="Optional"/></typeDescriptor>
             </plugin>
             <plugin name="ESL edition (WARNING: read the description)">
-              <conditionFlags><flag name="edition">esl</flag></conditionFlags>
               <description>{escape(ESL_WARNING)}</description>
+              <conditionFlags><flag name="edition">esl</flag></conditionFlags>
               <files><file source="esl\\Missives.esp" destination="Missives.esp"/></files>
               <typeDescriptor><type name="Optional"/></typeDescriptor>
             </plugin>
