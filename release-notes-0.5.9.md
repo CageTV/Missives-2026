@@ -1,0 +1,3 @@
+Missives 2026 0.5.9. Install over 0.5.8 or 0.5.7. Use this instead of 0.5.8.
+
+- The installer failed in Vortex with "Invalid XML: Sch_InvalidElementContentExpecting". Vortex checks the FOMOD against the installer schema, and the file did not match it in five places: in the edition choices (Fixes, Merged, ESL) and the board mesh option the condition flags stood before the description, and the "Original board mesh" option had no files or flags at all. All five are fixed; the file now validates against the published ModConfig 5.0 schema. Nothing else changed: same files, same plugins, same script and DLL.

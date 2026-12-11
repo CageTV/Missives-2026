@@ -123,6 +123,7 @@ compat_step = f"""    <installStep name="Compatibility patches">
           <plugins order="Explicit">
             <plugin name="Original board mesh (default)">
               <description>Keep the board mesh of Missives (or whichever board replacer you use).</description>
+              <conditionFlags><flag name="board">original</flag></conditionFlags>
               <typeDescriptor><type name="Recommended"/></typeDescriptor>
             </plugin>
             <plugin name="Board with fewer shapes (optional)">
