@@ -96,7 +96,18 @@ EndFunction
 Function Fragment_4()
 ;BEGIN CODE
 CompleteAllObjectives()
-Game.GetPlayer().AddItem(Gold001, GoldReward.GetValue() as int)
+; Bounty Hunter - Bounty Perks (Missile) pays more with its perks; kept here because this script replaces the one that mod ships
+Actor Player = Game.GetPlayer()
+int Reward = GoldReward.GetValueInt()
+If (Player.HasPerk(MissileBountyHunter01))
+If (Player.HasPerk(MissileBountyHunter02))
+Player.AddItem(Gold001, (Reward * 1.5) as int)
+Else
+Player.AddItem(Gold001, (Reward * 1.25) as int)
+EndIf
+Else
+Player.AddItem(Gold001, Reward)
+EndIf
 SetStage(110)
 ;END CODE
 EndFunction
@@ -107,3 +118,7 @@ EndFunction
 MiscObject Property Gold001  Auto  
 
 GlobalVariable Property GoldReward  Auto  
+
+Perk Property MissileBountyHunter01  Auto  
+
+Perk Property MissileBountyHunter02  Auto  

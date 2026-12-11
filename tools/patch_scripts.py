@@ -340,6 +340,9 @@ if(TargetActor && TargetActor.IsDead())
 SetStage(40)
 endIf""", label="kill F0")
 t = rep(t, OLD_CLEAN, NEW_CLEAN, label="kill clean")
+# Bounty Hunter - Bounty Perks ships its own copy of this script with a perk bonus on the reward; ours must keep that logic or the bonus is lost
+t = rep(t, 'Game.GetPlayer().AddItem(Gold001, GoldReward.GetValue() as int)', '; Bounty Hunter - Bounty Perks (Missile) pays more with its perks; kept here because this script replaces the one that mod ships\nActor Player = Game.GetPlayer()\nint Reward = GoldReward.GetValueInt()\nIf (Player.HasPerk(MissileBountyHunter01))\nIf (Player.HasPerk(MissileBountyHunter02))\nPlayer.AddItem(Gold001, (Reward * 1.5) as int)\nElse\nPlayer.AddItem(Gold001, (Reward * 1.25) as int)\nEndIf\nElse\nPlayer.AddItem(Gold001, Reward)\nEndIf', label="kill bounty perks")
+t = t.rstrip("\n") + "\n" + '\nPerk Property MissileBountyHunter01  Auto  \n\nPerk Property MissileBountyHunter02  Auto  \n'
 save("_M_QuestKillScript", t)
 
 # ---- Retrieve ---------------------------------------------------------------------------------------------------------------
