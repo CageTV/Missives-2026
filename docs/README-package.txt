@@ -1,4 +1,4 @@
-Missives 2026 0.5.5
+Missives 2026 0.5.6
 ===================
 
 An update layer for Missives (Nexus 17576) by IronDusk33. It adds native settings, fixes the quest scripts and fixes quest data, with a choice
@@ -39,7 +39,7 @@ Install with a mod manager (the installer asks which edition you want):
   Fixes plugin (recommended): keeps the original Missives.esp and adds "Missives 2026 - Fixes.esp" below it (and below any Missives patch).
   Merged Missives.esp: the original with the fixes merged in. Same FormIDs, same file name, so saves and every patch keep working; one plugin less.
   ESL edition: the same, renumbered into the light range. NEW GAME ONLY, and not with any other plugin that has Missives.esp as a master: they point
-  at the wrong records and the boards stay EMPTY. Disable them first: Missives - Worldspace Additions, Missives - Boards Redone, Bounty Hunter - Missives Patch, Headhunter's Missives patch. Needs SE/AE 1.6.1130 or newer.
+  at the wrong records and the boards stay EMPTY. Disable them first: Missives - Worldspace Additions and Headhunter's Missives patch, unless the installer offers a light copy (see below). Needs SE/AE 1.6.1130 or newer.
 For the merged and ESL editions install this mod above the original Missives in your mod manager so that its Missives.esp wins.
 Then DISABLE "Missives - Settings Loader" (this replaces it; it also ships a _M_MCM script that would clash).
 Start the game, open the SKSE Menu Framework, section "Missives".
@@ -57,8 +57,8 @@ The installer looks at your mod list and pre-selects what applies.
     credit to lordmentat) and of the patch that joins it with Quest Edits.
   ESL edition only: a light copy of Missives - Voice and Quest Expansion (JaySerpa, GiraPomba), same file name (MissivesExpansion.esp), overwrites the original.
   ESL edition only: a light copy of the Missives patch of Bounty Hunter - Bounty Perks (Missile), same file name (Bounty Hunter - Missives Patch.esp).
-  Not included: Missives - Worldspace Additions (not touched; with the ESL edition anyone who wants it has to make a light version themselves) and a
-    light copy of Boards Redone (use the Fixes or Merged edition with it). Headhunter - Bounties Redone, its Missives patch, Bounty Hunter and
+  ESL edition only: a light copy of Missives - Boards Redone, same file name (Missives - Boards Redone.esp), overwrites the original (its BSA keeps working).
+  Not included: Missives - Worldspace Additions (not touched; with the ESL edition anyone who wants it has to make a light version themselves). Headhunter - Bounties Redone, its Missives patch, Bounty Hunter and
     The Notice Board SE are not changed: with the Fixes / Merged edition they work as before; with the ESL edition the plugins that have Missives.esp
     as a master (Headhunter's and Bounty Hunter's Missives patches) need light versions. The Notice Board SE is independent of Missives and needs nothing.
 

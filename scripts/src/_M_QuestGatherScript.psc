@@ -32,6 +32,16 @@ ReferenceAlias Property Alias_Player Auto
 LocationAlias Property Alias_Hold Auto
 ;END ALIAS PROPERTY
 
+;BEGIN ALIAS PROPERTY Location
+;ALIAS PROPERTY TYPE LocationAlias
+LocationAlias Property Alias_Location Auto
+;END ALIAS PROPERTY
+
+;BEGIN ALIAS PROPERTY Inn
+;ALIAS PROPERTY TYPE LocationAlias
+LocationAlias Property Alias_Inn Auto
+;END ALIAS PROPERTY
+
 ;BEGIN FRAGMENT Fragment_5
 Function Fragment_5()
 ;BEGIN CODE

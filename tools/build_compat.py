@@ -27,6 +27,7 @@ DQE = ("Missives - Deliveries in Skyrim - Quest Edits for Unique Missive Boards.
        M + "/Missives are in Skyrim Patch/Missives - Deliveries in Skyrim - Quest Edits for Unique Missive Boards.esp")
 BHP = ("Bounty Hunter - Missives Patch.esp", M + "/Bounty Hunter - Bounty Perks/Bounty Hunter - Missives Patch.esp")
 MEX = ("MissivesExpansion.esp", M + "/Missives - Voice and Quest Expansion/MissivesExpansion.esp")
+BR = ("Missives - Boards Redone.esp", M + "/Missives - Boards Redone/Missives - Boards Redone.esp")
 COMPAT = "Missives 2026 - Quest Edits Compat.esp"
 
 
@@ -95,8 +96,27 @@ def remap_dir(src, dst):
                 os.rename(os.path.join(r, n), os.path.join(r, nn))
 
 
+MARK = "M26-ESL | "
+
+
+def stamp(ydir):
+    """The DLL tells our light copies from a third-party light plugin that still uses the original ids by this header description."""
+    p = ydir + "/RecordData.yaml"
+    t = rd(p)
+    if MARK in t:
+        return
+    if re.search(r"^  Description: ", t, flags=re.M):
+        t, n = re.subn(r"^(  Description: )([\"']?)", lambda m: m.group(1) + m.group(2) + MARK, t, count=1, flags=re.M)
+    else:
+        t, n = re.subn(r"^(  Author: .*)$", lambda m: m.group(1) + "\n  Description: " + MARK + "FormIDs renumbered for the light Missives.esp", t, count=1, flags=re.M)
+    assert n == 1
+    wr(p, t)
+
+
 def build(ydir, name, variant):
     os.makedirs(OUT + "/" + variant, exist_ok=True)
+    if variant == "esl":
+        stamp(ydir)
     tmp = SCR + "/" + variant + "_" + name
     spriggit("deserialize", ydir, tmp)
     shutil.copyfile(tmp, OUT + "/" + variant + "/" + name)
@@ -106,7 +126,7 @@ def build(ydir, name, variant):
 fresh(SCR)
 fresh(OUT)
 y = {}
-for key, (name, path) in dict(orig=("Missives.esp", ORIG), qe=QE, deliv=DELIV, dqe=DQE, mex=MEX, bhp=BHP).items():
+for key, (name, path) in dict(orig=("Missives.esp", ORIG), qe=QE, deliv=DELIV, dqe=DQE, mex=MEX, bhp=BHP, br=BR).items():
     if key == "bhp" and "--with-bhp" not in sys.argv:
         continue
     y[key] = SCR + "/y_" + key
@@ -145,7 +165,7 @@ remap_dir(compat, cl)
 build(cl, COMPAT, "esl")
 
 # --- light copies of the originals, same file names
-sources = dict(qe=(QE[0], qe_fixed), deliv=(DELIV[0], y["deliv"]), dqe=(DQE[0], y["dqe"]), mex=(MEX[0], y["mex"]))
+sources = dict(qe=(QE[0], qe_fixed), deliv=(DELIV[0], y["deliv"]), dqe=(DQE[0], y["dqe"]), mex=(MEX[0], y["mex"]), br=(BR[0], y["br"]))
 if "bhp" in y:
     sources["bhp"] = (BHP[0], y["bhp"])
 for key, (name, ydir) in sources.items():

@@ -9,7 +9,7 @@
 
 namespace
 {
-	constexpr const char* kVersion = "0.5.4";
+	constexpr const char* kVersion = "0.5.6";
 
 	void SetupLog()
 	{

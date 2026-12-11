@@ -192,8 +192,11 @@ namespace Settings
 		std::vector<std::string> g_conflicts;
 
 		// Reads the master list straight from the plugin's TES4 header (the in-memory layout of TESFile differs between runtimes).
-		bool ListsMaster(std::string_view a_plugin, std::string_view a_master)
+		// a_stamped: the header description carries the marker of our own light copies (tools/build_compat.py), which use the renumbered ids
+		bool ListsMaster(std::string_view a_plugin, std::string_view a_master, bool& a_stamped)
 		{
+			a_stamped = false;
+			bool found = false;
 			std::ifstream in(std::filesystem::path("Data") / std::string(a_plugin), std::ios::binary);
 			if (!in) {
 				return false;
@@ -214,6 +217,9 @@ namespace Settings
 			for (std::size_t i = 0; i + 6 <= data.size();) {
 				std::uint16_t len = 0;
 				std::memcpy(&len, data.data() + i + 4, 2);
+				if (data.compare(i, 4, "SNAM") == 0 && i + 6 + len <= data.size() && std::string_view(data.data() + i + 6, len).find("M26-ESL") != std::string_view::npos) {
+					a_stamped = true;
+				}
 				if (data.compare(i, 4, "MAST") == 0 && i + 6 + len <= data.size()) {
 					std::string_view name(data.data() + i + 6, len);
 					while (!name.empty() && name.back() == '\0') {
@@ -221,12 +227,12 @@ namespace Settings
 					}
 					if (name.size() == a_master.size() &&
 						std::equal(name.begin(), name.end(), a_master.begin(), [](char a, char b) { return std::tolower(static_cast<unsigned char>(a)) == std::tolower(static_cast<unsigned char>(b)); })) {
-						return true;
+						found = true;
 					}
 				}
 				i += 6 + len;
 			}
-			return false;
+			return found;
 		}
 	}
 
@@ -258,15 +264,21 @@ namespace Settings
 		auto* mf = dh->LookupModByName(kPlugin);
 		if (mf && mf->IsLight()) {
 			for (auto* f : dh->files) {
-				if (!f || f == mf || f->IsLight()) {
+				if (!f || f == mf) {
 					continue;
 				}
-				if (ListsMaster(f->GetFilename(), kPlugin)) {
+				bool stamped = false;
+				if (ListsMaster(f->GetFilename(), kPlugin, stamped)) {
+					// a light plugin is fine only when it is one of our renumbered copies; any other light plugin (for example the ESL-flagged Boards Redone) still uses the original ids
+					if (f->IsLight() && stamped) {
+						continue;
+					}
 					g_conflicts.emplace_back(f->GetFilename());
-					SKSE::log::warn("{} is not a light plugin but has the light {} as a master: it uses the original FormIDs and points at the wrong records. Disable it or use a light version.", f->GetFilename(), kPlugin);
+					SKSE::log::warn("{} ({}) has the light {} as a master but uses the original FormIDs: it points at the wrong records. Disable it or use the light copy from the Missives 2026 installer.",
+						f->GetFilename(), f->IsLight() ? "light" : "regular", kPlugin);
 				}
 			}
-			SKSE::log::info("{} is light; {} regular plugin(s) with it as a master", kPlugin, g_conflicts.size());
+			SKSE::log::info("{} is light; {} plugin(s) with it as a master that use the original ids", kPlugin, g_conflicts.size());
 		}
 		SKSE::log::info("Missives.esp found; {} of {} settings resolved", kRowCount - missing, kRowCount);
 		g_status = std::format("{} of {} settings found", kRowCount - missing, kRowCount);

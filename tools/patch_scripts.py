@@ -310,11 +310,25 @@ if(Reward)
 Game.GetPlayer().AddItem(Reward)
 endIf
 """
+GATHER_ALIASES = """;BEGIN ALIAS PROPERTY Location
+;ALIAS PROPERTY TYPE LocationAlias
+LocationAlias Property Alias_Location Auto
+;END ALIAS PROPERTY
+
+;BEGIN ALIAS PROPERTY Inn
+;ALIAS PROPERTY TYPE LocationAlias
+LocationAlias Property Alias_Inn Auto
+;END ALIAS PROPERTY
+
+"""
 for name in ("_M_QuestGatherScript", "_M_QuestGatherInnScript"):
     t = load(name)
     t = rep(t, OLD_G5, NEW_G5, label=name + " F5")
     t = rep(t, OLD_G2, NEW_G2, label=name + " F2")
     t = rep(t, OLD_CLEAN, NEW_CLEAN, label=name + " clean")
+    if name == "_M_QuestGatherScript":
+        # Voice and Quest Expansion binds Alias_Location and Alias_Inn on its Whiterun gather quests; the original script has neither (Papyrus warning at every load)
+        t = rep(t, ";BEGIN FRAGMENT Fragment_5", GATHER_ALIASES + ";BEGIN FRAGMENT Fragment_5", label=name + " aliases")
     save(name, t)
 
 # ---- Kill -------------------------------------------------------------------------------------------------------------------

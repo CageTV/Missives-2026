@@ -67,7 +67,7 @@ namespace Menu
 			if (c.empty()) {
 				return;
 			}
-			TextColored(ImVec4(1.0f, 0.35f, 0.3f, 1.0f), "These plugins cannot work with the light (ESL) Missives.esp and leave the boards empty:");
+			TextColored(ImVec4(1.0f, 0.35f, 0.3f, 1.0f), "These plugins use the original ids and cannot work with the light (ESL) Missives.esp; they leave the boards empty:");
 			for (const auto& n : c) {
 				TextColored(ImVec4(1.0f, 0.6f, 0.3f, 1.0f), "  %s", n.c_str());
 			}
