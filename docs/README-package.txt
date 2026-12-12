@@ -1,8 +1,11 @@
-Missives 2026 0.5.7
+Missives 2026 0.6.0
 ===================
 
 An update layer for Missives (Nexus 17576) by IronDusk33. It adds native settings, fixes the quest scripts and fixes quest data, with a choice
 of three plugin editions (see INSTALL), patches for add-ons of Missives and an optional board mesh with fewer shapes. Install it on top of Missives 2.03.
+
+DLL BUILDS: the installer's first page picks the SKSE plugin: New for Skyrim 1.6.1170 and newer (including 1.7.x), Older for Skyrim VR and 1.6.1130 and older.
+The older build has not been tested on Skyrim VR.
 
 WHAT IT DOES
 ------------

@@ -1,6 +1,8 @@
 """Stages the FOMOD package: python tools/package.py <version> [--install <mod folder>]
 
-  core/    SKSE/Plugins/Missives2026.dll, Scripts/*.pex, Scripts/Source/*.psc          (always installed)
+  core/    Scripts/*.pex, Scripts/Source/*.psc                                         (always installed)
+  new/     SKSE/Plugins/Missives2026.dll    Skyrim 1.6.1170 and newer (including 1.7.x)
+  older/   SKSE/Plugins/Missives2026.dll    Skyrim VR and 1.6.1130 and older
   fixes/   Missives 2026 - Fixes.esp                                                   (edition 1: override of the original Missives.esp)
   merged/  Missives.esp = the original with the fixes merged in, same FormIDs          (edition 2: replaces the original plugin)
   esl/     Missives.esp = the same, renumbered into the light range                     (edition 3: new game only)
@@ -14,7 +16,8 @@ import os, shutil, sys, zipfile
 from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DLL = "E:/WorkSpace/ng-build/build/release/out/Missives2026/Missives2026.dll"
+DLL_NEW = os.path.join(HERE, "dll", "new", "SKSE", "Plugins", "Missives2026.dll")      # Skyrim 1.6.1170 and newer (alandtse CommonLibSSE-NG)
+DLL_OLD = os.path.join(HERE, "dll", "older", "SKSE", "Plugins", "Missives2026.dll")    # Skyrim VR and 1.6.1130 and older (CharmedBaryon CommonLibSSE-NG)
 ESPS = os.path.join(HERE, "build", "esps")
 ver = sys.argv[1]
 NAME = "Missives 2026"
@@ -28,7 +31,8 @@ def put(src, dst):
     shutil.copy2(src, os.path.join(stage, dst))
 
 
-put(DLL, "core/SKSE/Plugins/Missives2026.dll")
+put(DLL_NEW, "new/SKSE/Plugins/Missives2026.dll")
+put(DLL_OLD, "older/SKSE/Plugins/Missives2026.dll")
 put("E:/WorkSpace/Missives-2026/assets/logo.png", "core/Interface/Missives2026/logo.png")
 comp = os.path.join(HERE, "scripts", "compiled")
 for f in sorted(os.listdir(comp)):
@@ -165,6 +169,24 @@ config = f"""<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:n
     <file source="NOTICE.txt" destination="{NAME} NOTICE.txt"/>
   </requiredInstallFiles>
   <installSteps order="Explicit">
+    <installStep name="Game version">
+      <optionalFileGroups order="Explicit">
+        <group name="Missives2026.dll" type="SelectExactlyOne">
+          <plugins order="Explicit">
+            <plugin name="New (Skyrim 1.6.1170 and newer)">
+              <description>The new build. Works on Skyrim SE/AE 1.6.1170 and on every later version, including 1.7.x. Pre-selected when the installer sees 1.6.1170 or newer.</description>
+              <files><folder source="new" destination=""/></files>
+              <typeDescriptor><dependencyType><defaultType name="Optional"/><patterns><pattern><dependencies><gameDependency version="1.6.1170.0"/></dependencies><type name="Recommended"/></pattern></patterns></dependencyType></typeDescriptor>
+            </plugin>
+            <plugin name="Older (Skyrim VR and 1.6.1130 and older)">
+              <description>The older build, for Skyrim VR and SE/AE 1.6.1130 and older. It has not been tested on Skyrim VR; the settings page needs the SKSE Menu Framework, which may not work there. On 1.6.1170 either build works.</description>
+              <files><folder source="older" destination=""/></files>
+              <typeDescriptor><dependencyType><defaultType name="Optional"/><patterns><pattern><dependencies><gameDependency version="1.6.1170.0"/></dependencies><type name="Optional"/></pattern></patterns></dependencyType></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
     <installStep name="Missives.esp edition">
       <optionalFileGroups order="Explicit">
         <group name="Which Missives plugin" type="SelectExactlyOne">
